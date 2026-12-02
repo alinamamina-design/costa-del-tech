@@ -1,0 +1,61 @@
+/* Shared styles for the sub-pages (Events Digest, sign-up form variants).
+   Same palette, type and header/footer as index.html. */
+:root{
+  --ink:#0B1730; --navy:#0F1E3D; --blue:#1F5FBF; --sky:#5AA9FF; --pale:#EEF5FF; --cobalt:#1F3FA8; --wall:#F6F5F2;
+  --line:rgba(11,23,48,.14);
+  --sans:'Geist',system-ui,sans-serif; --display:'Poppins',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
+  --pad:clamp(24px,4.4vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);font-weight:300;background:var(--wall);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* header — the light-glass state of the home header */
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  height:64px;padding:0 var(--pad);background:rgba(246,245,242,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center}
+.logo svg{height:34px;width:auto;display:block}
+.nav{display:flex;align-items:center;gap:24px;font-size:15px;letter-spacing:-.01em}
+.nav>a{opacity:.85;transition:opacity .2s}.nav>a:hover,.nav>a[aria-current]{opacity:1}
+.nav .ext{opacity:.6;font-size:.85em;margin-left:2px}
+.nav .cta{opacity:1;background:var(--cobalt);color:#fff;padding:10px 16px;font-weight:400;transition:background .2s}
+.nav .cta:hover{background:var(--ink)}
+@media (max-width:760px){.nav>a:not(.cta){display:none}}
+/* dark pages (Events): dark glass header, as on the home page over dark blocks */
+.top.dk-top{background:rgba(11,23,48,.55);border-bottom-color:rgba(255,255,255,.08);color:#fff}
+.top.dk-top .nav .cta{background:#fff;color:var(--ink)}
+.top.dk-top .nav .cta:hover{background:var(--pale)}
+.top.dk-top .lang button[aria-pressed="true"] span{color:inherit}
+
+/* EN / ES switch (assets/lang.js) */
+.lang{display:inline-flex;align-items:center;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em}
+.lang button{border:0;background:none;padding:6px 4px;cursor:pointer;opacity:.45;transition:opacity .2s}
+.lang button:hover{opacity:.8}
+.lang button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.lang i{font-style:normal;opacity:.35}
+.lang button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+
+/* shared type */
+.ev-t{font-family:var(--display);font-weight:600;font-size:clamp(48px,6vw,100px);line-height:.95;letter-spacing:-.045em}
+.ev-t span{color:var(--cobalt)}
+.lab{display:block;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.55}
+
+/* footer */
+.foot{background:var(--ink);color:#fff;padding:48px var(--pad) 40px;display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap;font-size:13.5px}
+.foot .logos{display:flex;align-items:center;gap:20px}
+.foot .logos svg{height:28px;width:auto}
+.foot .logos img{height:24px;width:auto;opacity:.85}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+.foot nav a{opacity:.7;transition:opacity .2s}.foot nav a:hover{opacity:1}
+.foot small{flex-basis:100%;font-size:12.5px;opacity:.5}
+
+/* digest layout switcher (review only: A list · B calendar · C cards · D timeline) */
+.dv{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:2px;padding:5px;background:var(--ink);color:#fff;border-radius:999px;box-shadow:0 12px 40px rgba(11,23,48,.3);font-size:13.5px;white-space:nowrap;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.dv-l{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.5;padding:0 10px 0 12px}
+.dv a{padding:8px 14px;border-radius:999px;opacity:.7;transition:opacity .2s,background .2s}
+.dv a:hover{opacity:1}
+.dv a[aria-current]{background:#fff;color:var(--ink);opacity:1}
+.dv b{font-family:var(--mono);font-weight:500;font-size:12px;opacity:.6;margin-right:2px}
+@media (max-width:600px){.dv-l{display:none}.dv a{padding:8px 10px}}
+body:has(.dv) .foot{padding-bottom:100px}   /* room for the switcher */

@@ -21,3 +21,11 @@ Hero · Video · Our events (next event + glue dots) · Communities we build wit
 
 ## To confirm with Natalia
 December meetup date + Luma link · what "Talent" in the menu should open · Solar Eclipse / Hiking dates · dark J On The Beach / official Les Roches logo
+
+## Dec 2026 — Natalia's feedback round
+- Normal scroll everywhere: the hero no longer stays under the next block; the teaser and The Hub are plain blocks (no pin / scrub). GSAP ScrollTrigger + EasePack removed (GSAP core still used by the magnetic button).
+- `digest.html` + `digest.js` — Events Digest page. Data: `digest-events.json`, or a published Google Sheet CSV (set `SHEET_CSV_URL` at the top of `digest.js`; instructions there).
+- `signup-forms.html` — four sign-up form layouts (A grid, B pop-up, C split card, D email first). Demo only, not connected to any service. The site's "Apply to join" buttons are still mailto until a layout and a service are chosen.
+- EN/ES switch: `assets/lang.js` (engine) + `assets/lang-es.js` (dictionary, English → Spanish). Spanish is a DRAFT — needs a native check. Per-element override: `data-es="…"` on an element replaces its own direct text.
+- Shared sub-page styles: `assets/sub.css`.
+- Digest layouts (review): A `digest.html` list · B `digest-calendar.html` · C `digest-cards.html` · D `digest-timeline.html`. All read the same data through `digest-data.js` (Google Sheet link goes there now). The dark "Layout" pill at the bottom is for review only — remove it once a layout is chosen.

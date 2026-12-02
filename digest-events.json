@@ -1,0 +1,93 @@
+{
+  "_howto": "One object per event. date = YYYY-MM-DD (or YYYY-MM if the day is not set yet → shown as 'Date TBA'). time is optional (HH:MM). category = AI | Startups | Engineering | Product | Community. link = Luma / Meetup / organiser page. To manage events in a Google Sheet instead, see the top of digest.js. PLACEHOLDERS: events with \"placeholder\": true are made-up examples for the design review — delete them before going live.",
+  "events": [
+    {
+      "date": "2026-03",
+      "title": "Women Techmakers × FJX",
+      "organiser": "Women Techmakers · FJX",
+      "venue": "",
+      "city": "",
+      "category": "Community",
+      "link": "https://luma.com/user/costadeltech"
+    },
+    {
+      "date": "2026-03-03",
+      "title": "World premiere: Costa del Tech",
+      "organiser": "Costa del Tech",
+      "venue": "The Pool",
+      "city": "Marbella",
+      "category": "Community",
+      "link": "https://luma.com/user/costadeltech"
+    },
+    {
+      "date": "2026-07-07",
+      "title": "FJX Tech Hub Málaga opening",
+      "organiser": "FJX Tech",
+      "venue": "FJX Tech Hub",
+      "city": "Málaga",
+      "category": "Community",
+      "link": "https://luma.com/user/costadeltech"
+    },
+    {
+      "date": "2026-08-12",
+      "title": "Solar Eclipse",
+      "organiser": "Costa del Tech",
+      "venue": "",
+      "city": "",
+      "category": "Community",
+      "link": "https://luma.com/user/costadeltech"
+    },
+    {
+      "date": "2026-09-02",
+      "time": "18:30",
+      "title": "Into a New World at the Push of a Button: How AI is Accelerating SAP Transformations",
+      "organiser": "Costa del Tech by FJX",
+      "venue": "FJX Tech",
+      "city": "",
+      "category": "AI",
+      "link": "https://luma.com/d6vs6fsd"
+    },
+    {
+      "date": "2026-10-23",
+      "time": "17:30",
+      "title": "Founder Deep Dive: Behind the Build",
+      "organiser": "Costa del Tech by FJX",
+      "venue": "FJX Tech",
+      "city": "",
+      "category": "Startups",
+      "link": "https://luma.com/cdt-mlg-2"
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Community networking with GDG Málaga",
+      "organiser": "Costa del Tech · GDG Málaga",
+      "venue": "FJX Tech Hub",
+      "city": "Málaga",
+      "category": "Community",
+      "link": "https://luma.com/cdt-mlg-3",
+      "time": "18:30"
+    },
+    {
+      "date": "2027-01-20",
+      "time": "18:30",
+      "title": "AI Builders Night",
+      "organiser": "Costa del Tech by FJX",
+      "venue": "FJX Tech Hub",
+      "city": "Málaga",
+      "category": "AI",
+      "link": "https://luma.com/user/costadeltech",
+      "placeholder": true
+    },
+    {
+      "date": "2027-02-12",
+      "time": "17:30",
+      "title": "Founder Deep Dive: Raising from the Coast",
+      "organiser": "Costa del Tech by FJX",
+      "venue": "FJX Tech Hub",
+      "city": "Málaga",
+      "category": "Startups",
+      "link": "https://luma.com/user/costadeltech",
+      "placeholder": true
+    }
+  ]
+}
