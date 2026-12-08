@@ -406,6 +406,15 @@ html.js .rv.in{opacity:1;transform:none}
   .over{grid-template-columns:1fr 1fr;row-gap:24px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* phones: flat section backgrounds (no rounded tops, no overlap, no shadow) and even top/bottom spacing in block 2 */
+@media (max-width:760px){
+  .grow,.partners,.join{border-radius:0;margin-top:0;box-shadow:none;clip-path:none}
+  .intro{padding-bottom:32px}
+  .events.dk{padding-bottom:clamp(120px,16vh,190px)}
+  .team{padding-bottom:clamp(110px,15vh,170px)}
+  .grow{padding-top:clamp(90px,13vh,150px);padding-bottom:clamp(90px,13vh,150px)}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
