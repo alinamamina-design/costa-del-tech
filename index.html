@@ -104,6 +104,12 @@ body.menu-open{overflow:hidden}
 .wordmark{height:clamp(110px,14vw,220px);margin-left:-1px;cursor:default}
 .wordmark.tech-text{position:relative;width:100%;touch-action:pan-y;user-select:none}
 .tech-text-canvas{display:block;width:100%;height:100%}
+/* phone wordmark: two lines (Costa / del Tech), about twice the one-line size. Line 1 box is narrower by the
+   width ratio of the two words, so both fill their box at the same font size; --wf ≈ that font size */
+.wm-m{display:none;--wf:calc((100vw - 2 * var(--pad)) / 3.9)}
+.wm-l{height:calc(var(--wf) * 1.2);margin-left:-1px}
+.wm-l:first-child{width:71%}
+.wm-l+.wm-l{margin-top:calc(var(--wf) * -.3)}
 .kicker span{display:block}
 .kicker{font-family:var(--mono);font-size:14px;line-height:1.3;text-transform:uppercase;max-width:34ch}
 .row{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:24px;align-items:end;font-size:16px;line-height:1.35;letter-spacing:-.01em}
@@ -386,8 +392,9 @@ html.js .rv.in{opacity:1;transform:none}
   .intro{gap:30px}
   .leafbox{width:130vw;right:-45vw;top:8vh}
   .events{grid-template-columns:1fr}
-  .kicker{font-size:clamp(24px,7.2vw,32px);line-height:1.15;letter-spacing:-.01em;max-width:none}
-  .kicker span{display:inline}   /* one flowing sentence on phones */
+  .kicker{font-size:12px}
+  .wordmark{display:none}
+  .wm-m{display:block}
   /* phone hero: no facts, just the full-width CTA;
      extra bottom room because the next block overlaps the hero by 28px */
   .intro{padding-bottom:calc(28px + 32px)}
@@ -430,6 +437,7 @@ html.js .rv.in{opacity:1;transform:none}
     <div class="leafbox" id="leafbox"><svg id="heroLeaf" viewBox="0 0 2700 2073" aria-hidden="true"><use class="solid" href="#leaf" width="2700" height="2073"/></svg></div>
     <h1 class="kicker"><span>The community behind Europe's</span> <span>most unexpected tech hub</span></h1>
     <div class="wordmark" id="wm"></div>
+    <div class="wm-m" id="wmM" aria-hidden="true"><div class="wm-l"></div><div class="wm-l"></div></div>
     <div class="row">
       <p><b>FJX Tech Hub</b><br><span class="mute">Málaga, Costa del Sol</span></p>
       <p><b>1000+ people</b><br><span class="mute">Free to join, no gatekeeping</span></p>
@@ -598,7 +606,7 @@ html.js .rv.in{opacity:1;transform:none}
   document.addEventListener('click',e=>{if(!dd.contains(e.target)){dd.classList.remove('open');b.setAttribute('aria-expanded','false')}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){dd.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();
 </script>
-<script src="tech-text.js"></script>
+<script src="tech-text.js?v=2"></script>
 <script>
 /* Hero leaf — sways very slowly from the tip of its stem (no hover effect). */
 (function(){
@@ -612,7 +620,21 @@ html.js .rv.in{opacity:1;transform:none}
 </script>
 <script>
 // Big wordmark: letters turn into dashed vector outlines under the cursor (React Bits · Tech Text)
-TechText(document.getElementById('wm'),{text:'Costa del Tech',fontFamily:'Poppins',fontWeight:600,fontSize:220,letterSpacing:-0.045,align:'left',color:'#FFFFFF',accentColor:'#9CCBFF',margin:0.004,intro:'type',introDuration:1.6,specks:12,reach:180});
+(function(){
+  const o={fontFamily:'Poppins',fontWeight:600,fontSize:220,letterSpacing:-0.045,align:'left',color:'#FFFFFF',accentColor:'#9CCBFF',margin:0.004,intro:'type',specks:12,reach:180};
+  // phones get the two-line version (#wmM), larger screens the one-line one; each is built the first time it is shown
+  const mq=matchMedia('(max-width:760px)'), built={};
+  function init(){
+    if(mq.matches){ if(built.m) return; built.m=1;
+      const [a,b]=document.getElementById('wmM').children;
+      TechText(a,Object.assign({},o,{text:'Costa',fitW:1,introDuration:.7}));
+      TechText(b,Object.assign({},o,{text:'del Tech',fitW:1,introDuration:1.1}));
+    } else { if(built.d) return; built.d=1;
+      TechText(document.getElementById('wm'),Object.assign({},o,{text:'Costa del Tech',introDuration:1.6}));
+    }
+  }
+  init(); mq.addEventListener('change',init);
+})();
 </script>
 <script>
 (function(){

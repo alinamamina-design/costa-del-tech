@@ -194,7 +194,7 @@ function TechText(container, options) {
       let m = probe.measureText(s.text);
       const fit = Math.min(
         1,
-        (width * 0.9) / Math.max(m.actualBoundingBoxLeft + m.actualBoundingBoxRight, 1),
+        (width * (s.fitW ?? 0.9)) / Math.max(m.actualBoundingBoxLeft + m.actualBoundingBoxRight, 1), // fitW: share of the width the text may fill (added option)
         (height * 0.66) / Math.max(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, 1)
       );
       const size = s.fontSize * fit;
