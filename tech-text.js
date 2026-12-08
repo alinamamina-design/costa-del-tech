@@ -192,17 +192,23 @@ function TechText(container, options) {
       const probe = scratchCtx;
       setFont(probe, s, s.fontSize);
       let m = probe.measureText(s.text);
+      // bleed (added option): 'margin' = the container is pulled out by negative margins so the outline/label
+      // effects have room; text is fitted and placed inside the box minus that bleed
+      const cs = s.bleed === 'margin' ? getComputedStyle(container) : null;
+      const bx = cs ? Math.max(0, -parseFloat(cs.marginLeft) || 0) : 0;
+      const by = cs ? Math.max(0, -parseFloat(cs.marginBottom) || 0) : 0; // vertical bleed = bottom pull (top may also stack lines)
+      const bw = Math.max(1, width - 2 * bx), bh = Math.max(1, height - 2 * by);
       const fit = Math.min(
         1,
-        (width * (s.fitW ?? 0.9)) / Math.max(m.actualBoundingBoxLeft + m.actualBoundingBoxRight, 1), // fitW: share of the width the text may fill (added option)
-        (height * 0.66) / Math.max(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, 1)
+        (bw * (s.fitW ?? 0.9)) / Math.max(m.actualBoundingBoxLeft + m.actualBoundingBoxRight, 1), // fitW: share of the width the text may fill (added option)
+        (bh * 0.66) / Math.max(m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, 1)
       );
       const size = s.fontSize * fit;
       setFont(probe, s, size);
       m = probe.measureText(s.text);
       const inkWidth = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
       const inkHeight = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-      const margin = width * (s.margin ?? 0.05); // side margin as a share of the width (added option)
+      const margin = bx + bw * (s.margin ?? 0.05); // side margin as a share of the width (added option)
       const start =
         s.align === 'left' ? margin : s.align === 'right' ? width - margin - inkWidth : (width - inkWidth) / 2;
       const x = start + m.actualBoundingBoxLeft;
