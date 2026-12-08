@@ -410,10 +410,10 @@ html.js .rv.in{opacity:1;transform:none}
 /* phones: flat section backgrounds (no rounded tops, no overlap, no shadow) and even top/bottom spacing in block 2 */
 @media (max-width:760px){
   .grow,.partners,.join{border-radius:0;margin-top:0;box-shadow:none;clip-path:none}
-  .intro{padding-bottom:32px}
+  .intro{padding-bottom:var(--pad)}   /* same gap under the CTA as at its sides */
   .events.dk{padding-bottom:clamp(120px,16vh,190px)}
   .team{padding-bottom:clamp(110px,15vh,170px)}
-  .grow{padding-top:clamp(90px,13vh,150px);padding-bottom:clamp(90px,13vh,150px)}
+  .grow{padding-top:var(--pad);padding-bottom:var(--pad)}   /* same gap above/below as at the sides */
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -589,7 +589,10 @@ html.js .rv.in{opacity:1;transform:none}
   const RADIUS=140, PULL=.35, PULL_IN=.1;
   document.querySelectorAll('[data-magnet]').forEach(btn=>{
     const inner=btn.querySelector('.mag-in'); let inside=false;
+    const phone=matchMedia('(max-width:760px)');
+    phone.addEventListener('change',()=>{if(phone.matches){inside=false;gsap.set([btn,inner],{x:0,y:0})}});
     addEventListener('pointermove',e=>{
+      if(phone.matches) return;   // no magnet on phone-width layouts
       const r=btn.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2, dx=e.clientX-cx, dy=e.clientY-cy;
       const near=Math.hypot(dx,dy)<RADIUS+Math.max(r.width,r.height)/2;
       if(near){inside=true;
@@ -752,6 +755,8 @@ document.querySelectorAll('[data-glue]').forEach(function(box){
   const grid=document.getElementById('bento'); if(!grid||!window.gsap||!window.ScrollTrigger) return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger,ExpoScaleEase);
+  // phones: the address bar hiding/showing changes the window height while scrolling — don't re-measure for that
+  ScrollTrigger.config({ignoreMobileResize:true});
   const pin=grid.parentElement;
   let st;
   function build(){
@@ -766,9 +771,12 @@ document.querySelectorAll('[data-glue]').forEach(function(box){
     const tw=gsap.to(o,{s:S,ease:'expoScale(1,'+S.toFixed(3)+')',
       onUpdate(){const k=o.s,t=(k-1)/(S-1),w=W*k,h=H*k,cx=c0x+(c1x-c0x)*t,cy=c0y+(c1y-c0y)*t;
         grid.style.width=w+'px';grid.style.height=h+'px';grid.style.left=(cx-w/2)+'px';grid.style.top=(cy-h/2)+'px'}});
-    st=ScrollTrigger.create({trigger:pin,start:'top top',end:'+=150%',pin:true,scrub:true,animation:tw});
+    st=ScrollTrigger.create({trigger:pin,start:'top top',end:'+=150%',pin:true,anticipatePin:1,scrub:true,animation:tw});
   }
-  build(); addEventListener('resize',()=>{clearTimeout(build.t);build.t=setTimeout(()=>{build();ScrollTrigger.refresh()},200)});
+  // rebuild only when the width changes (rotation, window resize), not on the phone address bar's height changes
+  let lastW=innerWidth;
+  build(); addEventListener('resize',()=>{if(innerWidth===lastW) return; lastW=innerWidth;
+    clearTimeout(build.t);build.t=setTimeout(()=>{build();ScrollTrigger.refresh()},200)});
   addEventListener('load',()=>{build();ScrollTrigger.refresh()});
 })();
 </script>
