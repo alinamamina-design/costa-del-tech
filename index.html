@@ -183,7 +183,8 @@ body.menu-open{overflow:hidden}
 .deck-l{display:grid;gap:clamp(40px,5vh,64px);align-content:center}
 /* newsletter banner — the sunset gradient of the record player, a frosted row inside, ink button with the magnet */
 
-.deck .pile{position:relative;aspect-ratio:4/3;margin:48px 0 0 48px}   /* cards fan up-left, so the front photo ends on the content edge (in line with the banner) */
+.deck .pile{position:relative;aspect-ratio:4/3;margin:48px 0 0 48px}
+@media (min-width:861px){.deck .pile{position:sticky;top:110px}}   /* the list grew to 7 events: the photo stack follows the hovered line */   /* cards fan up-left, so the front photo ends on the content edge (in line with the banner) */
 .deck figure{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:var(--pale);box-shadow:0 20px 50px rgba(11,23,48,.18);transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s}
 .deck figure img{width:100%;height:100%;object-fit:cover}
 .deck figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;color:#fff;font-size:15px;background:linear-gradient(transparent,rgba(11,23,48,.7))}
@@ -457,15 +458,15 @@ html.js .rv.in{opacity:1;transform:none}
   </section>
     <section class="events dk" id="events">
     <div class="ev-head">
-      <h2 class="ev-t">Our <span>events</span></h2>
-      <span class="ev-links"><a class="ev-all" href="digest.html">Events Digest →</a><a class="ev-all" href="https://luma.com/user/costadeltech" target="_blank" rel="noopener">All events on Luma ↗</a></span>
+      <h2 class="ev-t" data-es="Eventos">Hub <span data-es="del Hub">Events</span></h2>
+      <span class="ev-links"><a class="ev-all" href="digest.html">Upcoming Events →</a><a class="ev-all" href="https://luma.com/user/costadeltech" target="_blank" rel="noopener">All events on Luma ↗</a></span>
     </div>
     <!-- next event: a boxed grid — every fact in its own cell, the button is a cobalt cell -->
     <div class="nx">
-      <div class="nx-main"><p class="sk"><i>↘</i> Next community night</p><div><h3 class="nx-t">Community networking<br><span>with GDG Málaga</span></h3><p class="nx-sub">An end-of-year evening at the FJX Tech Hub.</p></div></div>
+      <div class="nx-main"><p class="sk"><i>↘</i> Next Hub Event</p><div><h3 class="nx-t">Community Networking<br><span>Evening</span></h3><p class="nx-sub">Bringing Málaga’s tech and AI community builders together.</p></div></div>
       <div class="nx-cell"><span class="nx-lab">When</span><span class="nx-val">16 December 2026 <br>Wednesday · 18:30</span></div>
-      <div class="nx-cell"><span class="nx-lab">Where</span><span class="nx-val">FJX Tech Hub <br>Málaga</span></div>
-      <a class="nx-cta" href="https://luma.com/cdt-mlg-3" target="_blank" rel="noopener"><span><span class="nx-lab">With GDG Málaga</span><b>Get notified <i class="nlx-arr" aria-hidden="true">↗</i></b></span></a>
+      <div class="nx-cell"><span class="nx-lab">Where</span><span class="nx-val">FJX Tech Hub <br>Avenida de Andalucía, 30, Málaga</span></div>
+      <a class="nx-cta" href="https://luma.com/cdt-mlg-3" target="_blank" rel="noopener"><span><span class="nx-lab">luma.com</span><b>Register on Luma <i class="nlx-arr" aria-hidden="true">↗</i></b></span></a>
       <div class="nx-glue" id="glue" data-glue aria-hidden="true"><canvas></canvas></div>
     </div>
   </section>
@@ -482,9 +483,9 @@ html.js .rv.in{opacity:1;transform:none}
   <section class="past" id="past">
     <div class="ev-head"><h2 class="ev-t">2026 <span>so far</span></h2></div>
     <div class="deck" id="deck">
-      <div class="deck-l"><ul><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span class="dt">3 Mar</span><span class="nm">World premiere: Costa del Tech</span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span class="dt">Mar</span><span class="nm">Women Techmakers × FJX</span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span class="dt">7 Jul</span><span class="nm">FJX Tech Hub Málaga opening</span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span class="dt">12 Aug</span><span class="nm">Solar Eclipse</span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span class="dt">2026</span><span class="nm">Hiking</span></a></li></ul>
+      <div class="deck-l"><ul><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span class="dt">3 Mar</span><span class="nm">World premiere: Costa del Tech</span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span class="dt">Mar</span><span class="nm">Women Techmakers × FJX</span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span class="dt">7 Jul</span><span class="nm">FJX Tech Hub Málaga opening</span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span class="dt">12 Aug</span><span class="nm">Solar Eclipse</span></a></li><li><a href="https://luma.com/d6vs6fsd" target="_blank" rel="noopener"><span class="dt">2 Sep</span><span class="nm">Into a New World at the Push of a Button: How AI is Accelerating SAP Transformations</span></a></li><li><a href="https://luma.com/cdt-mlg-2" target="_blank" rel="noopener"><span class="dt">23 Oct</span><span class="nm">Founder Deep Dive: Behind the Build</span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span class="dt">2026</span><span class="nm">Hiking</span></a></li></ul>
       </div>
-      <div class="pile"><figure><img src="assets/gallery-premiere.webp?v=4" alt="World premiere: Costa del Tech" loading="lazy"><figcaption>The Pool, Marbella · 200+ guests</figcaption></figure><figure><img src="assets/gallery-women-techmakers.webp?v=4" alt="Women Techmakers × FJX" loading="lazy"><figcaption>IWD 2026 · 70+ attendees, 20+ publications</figcaption></figure><figure><img src="assets/gallery-hub-opening.webp?v=4" alt="FJX Tech Hub Málaga opening" loading="lazy"><figcaption>80+ registrations for 40 seats</figcaption></figure><figure><img src="assets/gallery-eclipse.webp?v=4" alt="Solar Eclipse" loading="lazy"></figure><figure><img src="assets/gallery-hiking.webp?v=4" alt="Hiking" loading="lazy"></figure></div>
+      <div class="pile"><figure><img src="assets/gallery-premiere.webp?v=4" alt="World premiere: Costa del Tech" loading="lazy"><figcaption>The Pool, Marbella · 200+ guests</figcaption></figure><figure><img src="assets/gallery-women-techmakers.webp?v=4" alt="Women Techmakers × FJX" loading="lazy"><figcaption>IWD 2026 · 70+ attendees, 20+ publications</figcaption></figure><figure><img src="assets/gallery-hub-opening.webp?v=4" alt="FJX Tech Hub Málaga opening" loading="lazy"><figcaption>80+ registrations for 40 seats</figcaption></figure><figure><img src="assets/gallery-eclipse.webp?v=4" alt="Solar Eclipse" loading="lazy"></figure><figure><img src="assets/gallery-sap-ai.webp?v=1" alt="Into a New World at the Push of a Button: How AI is Accelerating SAP Transformations" loading="lazy"></figure><figure><img src="assets/gallery-founder-deep-dive.webp?v=1" alt="Founder Deep Dive: Behind the Build" loading="lazy"></figure><figure><img src="assets/gallery-hiking.webp?v=4" alt="Hiking" loading="lazy"></figure></div>
     </div>
 
   </section>
@@ -500,17 +501,28 @@ html.js .rv.in{opacity:1;transform:none}
       <div class="nlx-dots" data-glue="invert" aria-hidden="true"><canvas></canvas></div>
     </div>
   </section>
+  <!-- ═══ NEWSLETTER · back on the home page (Natalia, Dec 2026); subscription happens on LinkedIn ═══ -->
+  <section class="nlblk" id="newsletter">
+    <!-- same boxed grid as the next event, in the light theme: facts in cells, a sunset CTA cell, glue dots underneath (MVP copy) -->
+    <div class="nlx">
+      <div class="nlx-main"><h3 class="nlx-t">The monthly<br><span>newsletter</span></h3></div>
+      <div class="nlx-cell"><span class="nlx-lab">How often</span><span class="nlx-val">Once <br>a month</span></div>
+      <div class="nlx-cell"><span class="nlx-lab">Readers</span><span class="nlx-val">800+ founders, engineers <br>and tech leaders</span></div>
+      <a class="nlx-cta" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7470495908846104576" target="_blank" rel="noopener"><span><span class="nlx-lab">On LinkedIn</span><b>Subscribe <i class="nlx-arr" aria-hidden="true">↗</i></b></span></a>
+      <div class="nlx-dots" data-glue="invert" aria-hidden="true"><canvas></canvas></div>
+    </div>
+  </section>
 
   <!-- ═══ THE HUB · scrubbed bento: scroll and the centre photo grows to fill the screen ═══ -->
   <section class="hubg" id="hub">
-    <div class="ev-head"><h2 class="ev-t">FJX Tech <span>Hub</span></h2></div>
+    <div class="ev-head"><h2 class="ev-t">FJX Tech <span>Hub</span></h2><a class="ev-all" href="https://www.google.com/maps/search/?api=1&amp;query=FJX+Tech+Hub+Avenida+de+Andaluc%C3%ADa+30+M%C3%A1laga" target="_blank" rel="noopener">Avenida de Andalucía, 30, Málaga ↗</a></div>
     <div class="bento-pin"><div class="bento" id="bento"><figure class="b1"><img src="assets/hub-stairs.webp" alt="FJX Tech Hub" loading="lazy"></figure><figure class="b2"><img src="assets/hub-dj.webp" alt="DJ at the FJX Tech Hub" loading="lazy"></figure><figure class="b3"><img src="assets/hub-facade.webp" alt="FJX Tech Hub entrance" loading="lazy"></figure><figure class="b4"><img src="assets/hub-lounge.webp" alt="“One day, someone will say this is where it started.” — FJX Tech Hub lounge" loading="lazy"></figure><figure class="b5"><img src="assets/hub-talk.webp" alt="Community night at the FJX Tech Hub" loading="lazy"></figure><figure class="b6"><img src="assets/hub-cheers.webp" alt="Community members at the FJX Tech Hub" loading="lazy"></figure><figure class="b7"><img src="assets/hub-desks.webp" alt="Desks at the FJX Tech Hub" loading="lazy"></figure></div></div>
   </section>
 
   <!-- ═══ TEAM · compact ═══ -->
   <section class="sec team">
     <div class="rv"><h2 class="ev-t sec-t" style="margin-top:0" data-es="Nuestro">Our <span>team</span></h2></div>
-    <div class="tm-g"><figure class="rv"><div class="disc"><div class="ph"><img src="assets/team-natalia-fel.webp" alt="" loading="lazy"></div></div><figcaption><b>Natalia Fel</b><small>Community Lead · CEO, FJX Tech</small></figcaption></figure><figure class="rv"><div class="disc"><div class="ph"><img src="assets/team-moritz-jansen.webp" alt="" loading="lazy"></div></div><figcaption><b>Moritz Jansen</b><small>Film director · FJX Media</small></figcaption></figure><figure class="rv"><div class="disc"><div class="ph"><img src="assets/team-tatiana-sinitsyna.webp" alt="" loading="lazy"></div></div><figcaption><b>Tatiana Sinitsyna</b><small>Community &amp; Events</small></figcaption></figure><figure class="rv"><div class="disc"><div class="ph"><img src="assets/team-silvia-garcia-guijo.webp" alt="" loading="lazy"></div></div><figcaption><b>Silvia García Guijo</b><small>Community Ambassador</small></figcaption></figure></div>
+    <div class="tm-g"><figure class="rv"><div class="disc"><div class="ph"><img src="assets/team-natalia-fel.webp" alt="" loading="lazy"></div></div><figcaption><b>Natalia Fel</b><small>Community Lead · CEO, FJX Tech</small></figcaption></figure><figure class="rv"><div class="disc"><div class="ph"><img src="assets/team-moritz-jansen.webp" alt="" loading="lazy"></div></div><figcaption><b>Moritz Jansen</b><small>Film director · FJX Media</small></figcaption></figure><figure class="rv"><div class="disc"><div class="ph"><img src="assets/team-tatiana-sinitsyna.webp" alt="" loading="lazy"></div></div><figcaption><b>Tatiana Sinitsyna</b><small>Community &amp; Events · FJX Tech</small></figcaption></figure><figure class="rv"><div class="disc"><div class="ph"><img src="assets/team-silvia-garcia-guijo.webp" alt="" loading="lazy"></div></div><figcaption><b>Silvia García Guijo</b><small>Community Ambassador</small></figcaption></figure></div>
   </section>
 
   <!-- ═══ JOIN (member · collaborator · partner · newsletter) + FOOTER ═══ -->
@@ -523,9 +535,8 @@ html.js .rv.in{opacity:1;transform:none}
           <label class="fl">Name<input name="name" autocomplete="name" placeholder="Your name" required></label>
           <label class="fl">Email<input name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
           <label class="fl">Company / role<input name="role" autocomplete="organization-title" placeholder="Company, role"></label>
-          <label class="chk"><input type="checkbox" name="newsletter"> Also send me the monthly newsletter</label>
           <button class="go" type="submit"><span>Apply to join</span><i aria-hidden="true">→</i></button>
-          <p class="legal">We use your details only to reply to your application and, if you tick the box, to send the newsletter. <a href="https://www.thefjx.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></p>
+          <p class="legal">We use your details only to reply to your application. <a href="https://www.thefjx.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></p>
           <p class="ok" role="status">Thanks! We reply by email.</p>
         </form>
       </article>
@@ -535,7 +546,7 @@ html.js .rv.in{opacity:1;transform:none}
     <footer class="fb">
       <div class="logos"><svg viewBox="0 0 3354 2465" aria-hidden="true"><use href="#cdtLogo"/></svg><img src="assets/fjx-tech-logo-white.png" alt="FJX Tech"></div>
       <nav><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener">Luma</a><a href="https://www.linkedin.com/company/costadeltech" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@FJX_Group" target="_blank" rel="noopener">YouTube</a><a href="mailto:press@thefjx.com">press@thefjx.com</a><a href="https://www.thefjx.com/privacy-policy" target="_blank" rel="noopener">Privacy</a></nav>
-      <small>Costa del Tech™ is a community initiative of FJX Polo Tecnológico S.L., Málaga, Spain</small>
+      <small>Costa del Tech™ is a community initiative of FJX Polo Tecnológico S.L., Málaga, Spain · FJX Tech Hub, Avenida de Andalucía, 30, Málaga</small>
     </footer>
   </section>
 </main>
@@ -733,14 +744,14 @@ document.querySelectorAll('[data-glue]').forEach(function(box){
     e.preventDefault();
     let ok=true; f.querySelectorAll('input[required]').forEach(i=>{const v=i.checkValidity();i.classList.toggle('bad',!v);if(!v&&ok){i.focus();ok=false}});
     if(!ok) return;
-    const d=Object.fromEntries(new FormData(f)); d.newsletter=!!d.newsletter;
+    const d=Object.fromEntries(new FormData(f));
     const btn=f.querySelector('.go'); btn.disabled=true;
     try{
       if(FORM_ENDPOINT){
         const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});
         if(!r.ok) throw new Error(r.status);
       } else {
-        const body=`Name: ${d.name}\nEmail: ${d.email}\nCompany / role: ${d.role||'—'}\nNewsletter: ${d.newsletter?'yes':'no'}`;
+        const body=`Name: ${d.name}\nEmail: ${d.email}\nCompany / role: ${d.role||'—'}`;
         location.href='mailto:press@thefjx.com?subject='+encodeURIComponent('Apply to join Costa del Tech')+'&body='+encodeURIComponent(body);
       }
       f.classList.add('sent');
@@ -749,7 +760,7 @@ document.querySelectorAll('[data-glue]').forEach(function(box){
   f.addEventListener('input',e=>{if(e.target.classList.contains('bad')&&e.target.checkValidity())e.target.classList.remove('bad')});
 })();
 </script>
-<script src="assets/lang-es.js?v=9"></script>
+<script src="assets/lang-es.js?v=10"></script>
 <script src="assets/lang.js?v=1"></script>
 <script src="music-player.js?v=7" data-show-from="#events" data-hide-at="#join"></script>
 </body>

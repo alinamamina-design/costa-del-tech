@@ -117,6 +117,28 @@ window.CDT_ES = {
   "Privacy": "Privacidad",
   "Costa del Tech™ is a community initiative of FJX Polo Tecnológico S.L., Málaga, Spain": "Costa del Tech™ es una iniciativa comunitaria de FJX Polo Tecnológico S.L., Málaga, España",
 
+  // ── round 3 (Natalia, Dec 2026)
+  "Upcoming Events →": "Próximos eventos →",
+  "Next Hub Event": "Próximo evento del Hub",
+  "Bringing Málaga’s tech and AI community builders together.": "Reunimos a quienes construyen la comunidad tech y de IA de Málaga.",
+  "Register on Luma": "Inscríbete en Luma",
+  "Community & Events · FJX Tech": "Comunidad y eventos · FJX Tech",
+  "We use your details only to reply to your application.": "Usamos tus datos solo para responder a tu solicitud.",
+  "Costa del Tech™ is a community initiative of FJX Polo Tecnológico S.L., Málaga, Spain · FJX Tech Hub, Avenida de Andalucía, 30, Málaga": "Costa del Tech™ es una iniciativa comunitaria de FJX Polo Tecnológico S.L., Málaga, España · FJX Tech Hub, Avenida de Andalucía, 30, Málaga",
+  "The monthly": "La newsletter",
+  "newsletter": "mensual",
+  "How often": "Frecuencia",
+  "Once": "Una vez",
+  "a month": "al mes",
+  "Readers": "Lectores",
+  "800+ founders, engineers": "800+ fundadores, ingenieros",
+  "and tech leaders": "y líderes tech",
+  "On LinkedIn": "En LinkedIn",
+  "Upcoming Events — Costa del Tech": "Próximos eventos · Costa del Tech",
+  "A selection of upcoming tech, AI, startup, product, engineering and community events across Málaga and Costa del Sol, all in one place. Collected by AI, curated by us, built for the community.": "Una selección de próximos eventos de tecnología, IA, startups, producto, ingeniería y comunidad en Málaga y la Costa del Sol, todo en un solo lugar. Recopilados con IA, seleccionados por nosotros, pensados para la comunidad.",
+  "2 Sep": "2 sep",
+  "23 Oct": "23 oct",
+
   // ── meta
   "Costa del Tech — the community behind Europe’s most unexpected tech hub": "Costa del Tech: la comunidad detrás del hub tecnológico más inesperado de Europa",
   "Costa del Tech connects founders, engineers, tech leaders and international companies building on the Costa del Sol.": "Costa del Tech conecta a fundadores, ingenieros, líderes tecnológicos y empresas internacionales que construyen en la Costa del Sol.",

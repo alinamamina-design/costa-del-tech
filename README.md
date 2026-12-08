@@ -29,3 +29,8 @@ December meetup date + Luma link · what "Talent" in the menu should open · Sol
 - EN/ES switch: `assets/lang.js` (engine) + `assets/lang-es.js` (dictionary, English → Spanish). Spanish is a DRAFT — needs a native check. Per-element override: `data-es="…"` on an element replaces its own direct text.
 - Shared sub-page styles: `assets/sub.css`.
 - Digest layouts (review): A `digest.html` list · B `digest-calendar.html` · C `digest-cards.html` · D `digest-timeline.html`. All read the same data through `digest-data.js` (Google Sheet link goes there now). The dark "Layout" pill at the bottom is for review only — remove it once a layout is chosen.
+
+## Dec 2026 — Natalia's second round
+- Events page = "Upcoming Events": Hub Events (big blocks) · <Month> Events Digest (tiles, from the monthly PDF) · Past Hub Events → Luma. Data: `digest-events.json` with `hub` and `digest` lists; events vanish once their last date has passed.
+- Home: "Hub Events" section (Next Hub Event, Register on Luma), newsletter block back after Talent, Sep/Oct events with photos in 2026 so far (originals in `_archive/masters/photos-originals/`), hub address (Avenida de Andalucía, 30 — from the December digest PDF) in Hub title, event block and footer.
+- Form: newsletter checkbox removed (LinkedIn newsletter can only be joined on LinkedIn).

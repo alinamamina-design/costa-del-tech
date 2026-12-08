@@ -4,8 +4,8 @@
    A) Edit digest-events.json in the repo (one line per event) and push.
    B) Google Sheet, no code at all:
       1. Make a sheet with these column headers in row 1:
-         date | time | title | organiser | venue | city | category | link
-         (date = 2026-12-14, or 2026-12 if the day is not set yet)
+         section | dates | time | title | organiser | type | desc | venue | address | city | link
+         (section = hub or digest; dates = 2026-12-14, or several separated by commas)
       2. File → Share → Publish to web → the sheet → "Comma-separated values (.csv)" → Publish.
       3. Paste that link below. From then on, a new row in the sheet shows up on the site
          within a few minutes (Google caches the CSV for ~5 min).                         */
@@ -51,14 +51,26 @@ window.Digest = (function(){
     return rows.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(head.map((h,i)=>[h,(r[i]||'').trim()])));
   }
 
+  // digest-events.json: { hub:[…], digest:[…] }, each event has dates:[YYYY-MM-DD,…]
+  async function loadAll(){
+    if (SHEET_CSV_URL){   // sheet columns: section (hub|digest) | dates (comma-separated) | time | title | organiser | type | desc | venue | address | city | link
+      const r=await fetch(SHEET_CSV_URL), rows=csv(await r.text());
+      const ev=rows.map(x=>Object.assign({},x,{dates:(x.dates||x.date||'').split(/[,;]\s*/).filter(Boolean)}));
+      return {hub:ev.filter(e=>e.section==='hub'), digest:ev.filter(e=>e.section!=='hub')};
+    }
+    const r=await fetch('digest-events.json?v='+Date.now()); const d=await r.json();
+    return {hub:d.hub||[], digest:d.digest||d.events||[]};
+  }
+  // next date that has not passed yet ('' when all are past)
+  const nextDate = e => (e.dates||[e.date]).filter(Boolean).sort().find(x=>x>=today) || '';
+  // flat list (one row per date) for the alternative layouts
   async function load(){
-    let list;
-    if (SHEET_CSV_URL){ const r=await fetch(SHEET_CSV_URL); list=csv(await r.text()) }
-    else { const r=await fetch('digest-events.json?v='+Date.now()); list=(await r.json()).events }
-    return list.filter(e=>e.date&&e.title).sort((a,b)=>sk(a).localeCompare(sk(b)));
+    const {hub,digest}=await loadAll();
+    return hub.concat(digest).flatMap(e=>(e.dates||[e.date]).map(dt=>Object.assign({},e,{date:dt,city:e.city||''})))
+      .filter(e=>e.date&&e.title).sort((a,b)=>sk(a).localeCompare(sk(b)));
   }
   const months = ev => [...new Set(ev.map(mkey))].sort();
   const startMonth = ev => { const m=months(ev), now=today.slice(0,7); return m.find(k=>k>=now)||m[m.length-1] };
 
-  return {T,CATS,SUBMIT,lang,loc,t,esc,cap,catName,today,mkey,hasDay,sk,isPast,dateOf,mname,where,load,months,startMonth};
+  return {T,CATS,SUBMIT,lang,loc,t,esc,cap,catName,today,mkey,hasDay,sk,isPast,dateOf,mname,where,load,loadAll,nextDate,months,startMonth};
 })();

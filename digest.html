@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Events Digest — Costa del Tech</title>
+<title>Upcoming Events — Costa del Tech</title>
 <meta name="description" content="Every tech, AI, startup, product and engineering event across Málaga and the Costa del Sol.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,6 +84,22 @@ body{background:var(--ink)}
 .card:hover .go i{transform:translate(3px,-3px)}
 .card.past{opacity:.6}
 .card.past:hover{opacity:1}
+
+.cd-sh p{font-size:16px;opacity:.65;margin-top:8px;max-width:60ch}
+.cd-sh{flex-direction:column;align-items:flex-start}
+.nx-desc{margin-top:16px;font-size:17px;line-height:1.45;opacity:.75;max-width:40ch}
+.card .tm{margin-top:6px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.55}
+.card .more{margin-top:10px;font-size:13px;opacity:.5}
+/* past hub events: one line + Luma link, same boxed look as the event grid */
+.ph{display:grid;grid-template-columns:1.4fr 2fr;border:1px solid rgba(255,255,255,.35);border-radius:20px;overflow:hidden}
+.ph>div{padding:clamp(22px,2.4vw,32px);border-right:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.ph h2{font-family:var(--display);font-weight:500;font-size:clamp(26px,2.8vw,40px);letter-spacing:-.035em}
+.ph p{font-size:16px;opacity:.7}
+.ph a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(22px,2.4vw,32px);background:var(--cobalt);color:#fff;transition:background .2s,color .2s}
+.ph a:hover{background:#fff;color:var(--ink)}
+.ph a b{font-family:var(--display);font-weight:500;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.02em}
+.ph a i{font-style:normal;display:inline-block;transition:transform .3s}.ph a:hover i{transform:translate(3px,-3px)}
+@media (max-width:860px){.ph{grid-template-columns:1fr}.ph>div{border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}}
 .cd-empty{padding:40px 0;opacity:.7}.cd-empty a{border-bottom:1px solid currentColor}
 
 
@@ -172,8 +188,8 @@ body{background:var(--ink)}
 <div class="dk cd-page">
   <section class="dg-hero">
     <div>
-      <h1 class="ev-t" data-es="Agenda de">Events <span data-es="eventos">Digest</span></h1>
-      <p>Every tech, AI, startup, product and engineering event across Málaga and the Costa del Sol in one place. Collected by AI, curated by us, built for the community.</p>
+      <h1 class="ev-t" data-es="Próximos">Upcoming <span data-es="eventos">Events</span></h1>
+      <p>A selection of upcoming tech, AI, startup, product, engineering and community events across Málaga and Costa del Sol, all in one place. Collected by AI, curated by us, built for the community.</p>
     </div>
   </section>
   <section class="cd-wrap" aria-live="polite">
@@ -191,9 +207,8 @@ body{background:var(--ink)}
           <label class="fl">Name<input name="name" autocomplete="name" placeholder="Your name" required></label>
           <label class="fl">Email<input name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
           <label class="fl">Company / role<input name="role" autocomplete="organization-title" placeholder="Company, role"></label>
-          <label class="chk"><input type="checkbox" name="newsletter"> Also send me the monthly newsletter</label>
           <button class="go" type="submit"><span>Apply to join</span><i aria-hidden="true">→</i></button>
-          <p class="legal">We use your details only to reply to your application and, if you tick the box, to send the newsletter. <a href="https://www.thefjx.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></p>
+          <p class="legal">We use your details only to reply to your application. <a href="https://www.thefjx.com/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></p>
           <p class="ok" role="status">Thanks! We reply by email.</p>
         </form>
       </article>
@@ -207,39 +222,45 @@ body{background:var(--ink)}
     </footer>
   </section>
 
-<script src="digest-data.js?v=2"></script>
+<script src="digest-data.js?v=3"></script>
 <script>
 (function(){
   const D=Digest, $=id=>document.getElementById(id);
-  let ev=[];
-  const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(_){return ''}};   // e.g. luma.com
-  function card(e){
-    const full=D.hasDay(e), d=full?D.dateOf(e):null;
-    const when=full?`${D.esc(d.toLocaleDateString(D.loc(),{day:'numeric',month:'long',year:'numeric'}))} <br>${D.esc(D.cap(d.toLocaleDateString(D.loc(),{weekday:'long'})))}${e.time?' · '+D.esc(e.time):''}`
-                   :`${D.esc(D.cap(D.mname(D.mkey(e),true)))} <br>${D.t().noDay.toLowerCase()}`;
-    const where=[e.venue,e.city].filter(Boolean);
-    return `<div class="nx${D.isPast(e)?' past':''}">
-      <div class="nx-main"><div><h3 class="nx-t">${D.esc(e.title)}</h3>${e.organiser?`<p class="nx-sub">${D.esc(e.organiser)}</p>`:''}</div></div>
+  let data=null;
+  const L={en:{hub:'Hub Events',hubSub:'Our own events and events at the FJX Tech Hub.',digest:m=>m+' Events Digest',
+               past:'Past Hub Events',pastSub:'Explore our previous events on Luma.',luma:'Open Luma',regLuma:'Register on Luma',more:n=>'+ '+n+(n===1?' more date':' more dates'),none:'No upcoming events right now.'},
+           es:{hub:'Eventos del Hub',hubSub:'Nuestros eventos y los eventos en el FJX Tech Hub.',digest:m=>'Agenda de eventos de '+m.toLowerCase(),
+               past:'Eventos pasados del Hub',pastSub:'Descubre nuestros eventos anteriores en Luma.',luma:'Abrir Luma',regLuma:'Inscríbete en Luma',more:n=>'+ '+n+(n===1?' fecha más':' fechas más'),none:'No hay próximos eventos ahora mismo.'}};
+  const l=()=>L[D.lang()];
+  const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(_){return ''}};
+  const left=e=>(e.dates||[]).filter(x=>x>=D.today).length;
+  function hubBlock(e){
+    const dt=D.nextDate(e), d=new Date(dt+'T12:00');
+    const when=`${D.esc(d.toLocaleDateString(D.loc(),{day:'numeric',month:'long',year:'numeric'}))} <br>${D.esc(D.cap(d.toLocaleDateString(D.loc(),{weekday:'long'})))}${e.time?' · '+D.esc(e.time):''}`;
+    const where=[e.venue,e.address,e.city].filter(Boolean);
+    return `<div class="nx">
+      <div class="nx-main"><div><h3 class="nx-t">${D.esc(e.title)}</h3>${e.desc?`<p class="nx-desc">${D.esc(e.desc)}</p>`:''}</div></div>
       <div class="nx-cell"><span class="nx-lab">${D.t().when}</span><span class="nx-val">${when}</span></div>
-      <div class="nx-cell"><span class="nx-lab">${D.t().where}</span><span class="nx-val">${where.length?where.map(D.esc).join(' <br>'):D.t().tbc}</span></div>
-      <a class="nx-cta" href="${D.esc(e.link||'#')}" target="_blank" rel="noopener"><span><span class="nx-lab">${D.esc(host(e.link))}</span><b>${D.t().more} <i aria-hidden="true">↗</i></b></span></a>
+      <div class="nx-cell"><span class="nx-lab">${D.t().where}</span><span class="nx-val">${where.map(D.esc).join(' <br>')}</span></div>
+      <a class="nx-cta" href="${D.esc(e.link||'#')}" target="_blank" rel="noopener"><span><span class="nx-lab">${D.esc(host(e.link))}</span><b>${host(e.link)==='luma.com'?l().regLuma:D.t().more} <i aria-hidden="true">↗</i></b></span></a>
     </div>`}
   function tile(e){
-    const full=D.hasDay(e), d=full?D.dateOf(e):new Date(D.mkey(e)+'-01T12:00');
-    const big=full?d.getDate():D.cap(d.toLocaleDateString(D.loc(),{month:'short'}).replace('.',''));
-    const lab=full?`${D.esc(d.toLocaleDateString(D.loc(),{month:'short'}))}<br>${d.getFullYear()}`:`${d.getFullYear()}<br>${D.t().tba}`;
-    const meta=[e.organiser,D.where(e)].filter(Boolean);
-    return `<a class="card${D.isPast(e)?' past':''}" href="${D.esc(e.link||'#')}" target="_blank" rel="noopener">
-      <div class="dt"><b>${D.esc(big)}</b><span class="lab">${lab}</span></div>
-      <h3>${D.esc(e.title)}</h3>${meta.map(m=>`<p>${D.esc(m)}</p>`).join('')}
+    const dt=D.nextDate(e), d=new Date(dt+'T12:00'), n=left(e)-1;
+    return `<a class="card" href="${D.esc(e.link||'#')}" target="_blank" rel="noopener">
+      <div class="dt"><b>${d.getDate()}</b><span class="lab">${D.esc(d.toLocaleDateString(D.loc(),{month:'short'}))}${e.time?'<br>'+D.esc(e.time):''}</span></div>
+      <h3>${D.esc(e.title)}</h3>${e.venue?`<p>${D.esc(e.venue)}</p>`:''}${n>0?`<p class="more">${l().more(n)}</p>`:''}
       <span class="go">${D.t().more}<i aria-hidden="true">↗</i></span></a>`}
   function render(){
-    const list=ev, up=list.filter(e=>!D.isPast(e)), past=list.filter(D.isPast).reverse();
-    const sec=(h,arr,tiles)=>`<div class="cd-sec"><div class="cd-sh"><h2>${h}</h2></div>${arr.length?(tiles?`<div class="cd-cards">${arr.map(tile).join('')}</div>`:`<div class="cd-g">${arr.map(card).join('')}</div>`):`<p class="cd-empty">${D.t().none} ${D.t().know} <a href="${D.SUBMIT}">${D.t().submit}</a></p>`}</div>`;
-    $('out').innerHTML=sec(D.t().upcoming,up)+(past.length?sec(D.t().past,past,true):'');
+    const up=a=>a.filter(e=>D.nextDate(e)).sort((x,y)=>(D.nextDate(x)+(x.time||'')).localeCompare(D.nextDate(y)+(y.time||'')));
+    const hub=up(data.hub), dg=up(data.digest);
+    const month=D.cap(new Date(D.today+'T12:00').toLocaleDateString(D.loc(),{month:'long'}));   // the digest is monthly
+    $('out').innerHTML=
+      `<div class="cd-sec" id="hub-events"><div class="cd-sh"><h2>${l().hub}</h2></div>${hub.length?`<div class="cd-g">${hub.map(hubBlock).join('')}</div>`:`<p class="cd-empty">${l().none}</p>`}</div>`+
+      `<div class="cd-sec" id="digest"><div class="cd-sh"><h2>${l().digest(month)}</h2></div>${dg.length?`<div class="cd-cards">${dg.map(tile).join('')}</div>`:`<p class="cd-empty">${l().none}</p>`}</div>`+
+      `<div class="cd-sec"><div class="ph"><div><h2>${l().past}</h2><p>${l().pastSub}</p></div><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span><span class="nx-lab">luma.com/user/costadeltech</span><b>${l().luma} <i aria-hidden="true">↗</i></b></span></a></div></div>`;
   }
-  addEventListener('cdt-lang',()=>ev.length&&render());
-  D.load().then(l=>{ev=l;render()}).catch(()=>{$('out').textContent=D.t().fail});
+  addEventListener('cdt-lang',()=>data&&render());
+  D.loadAll().then(d=>{data=d;render()}).catch(()=>{$('out').textContent=D.t().fail});
 })();
 </script>
 <script>
@@ -252,14 +273,14 @@ body{background:var(--ink)}
     e.preventDefault();
     let ok=true; f.querySelectorAll('input[required]').forEach(i=>{const v=i.checkValidity();i.classList.toggle('bad',!v);if(!v&&ok){i.focus();ok=false}});
     if(!ok) return;
-    const d=Object.fromEntries(new FormData(f)); d.newsletter=!!d.newsletter;
+    const d=Object.fromEntries(new FormData(f));
     const btn=f.querySelector('.go'); btn.disabled=true;
     try{
       if(FORM_ENDPOINT){
         const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});
         if(!r.ok) throw new Error(r.status);
       } else {
-        const body=`Name: ${d.name}\nEmail: ${d.email}\nCompany / role: ${d.role||'—'}\nNewsletter: ${d.newsletter?'yes':'no'}`;
+        const body=`Name: ${d.name}\nEmail: ${d.email}\nCompany / role: ${d.role||'—'}`;
         location.href='mailto:press@thefjx.com?subject='+encodeURIComponent('Apply to join Costa del Tech')+'&body='+encodeURIComponent(body);
       }
       f.classList.add('sent');
@@ -268,7 +289,7 @@ body{background:var(--ink)}
   f.addEventListener('input',e=>{if(e.target.classList.contains('bad')&&e.target.checkValidity())e.target.classList.remove('bad')});
 })();
 </script>
-<script src="assets/lang-es.js?v=9"></script>
+<script src="assets/lang-es.js?v=10"></script>
 <script src="assets/lang.js?v=1"></script>
 </body>
 </html>

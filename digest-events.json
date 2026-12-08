@@ -1,93 +1,254 @@
 {
-  "_howto": "One object per event. date = YYYY-MM-DD (or YYYY-MM if the day is not set yet → shown as 'Date TBA'). time is optional (HH:MM). category = AI | Startups | Engineering | Product | Community. link = Luma / Meetup / organiser page. To manage events in a Google Sheet instead, see the top of digest.js. PLACEHOLDERS: events with \"placeholder\": true are made-up examples for the design review — delete them before going live.",
-  "events": [
+  "_howto": "Two lists. hub = our own events and events at FJX Tech Hub (shown as big blocks). digest = the monthly Events Digest for Málaga and the Costa del Sol (shown as tiles). dates = one or more YYYY-MM-DD; an event disappears from the page once its last date has passed. Source of the December list: Event Digest - December - Costa del Tech.pdf.",
+  "hub": [
     {
-      "date": "2026-03",
-      "title": "Women Techmakers × FJX",
-      "organiser": "Women Techmakers · FJX",
-      "venue": "",
-      "city": "",
-      "category": "Community",
-      "link": "https://luma.com/user/costadeltech"
-    },
-    {
-      "date": "2026-03-03",
-      "title": "World premiere: Costa del Tech",
-      "organiser": "Costa del Tech",
-      "venue": "The Pool",
-      "city": "Marbella",
-      "category": "Community",
-      "link": "https://luma.com/user/costadeltech"
-    },
-    {
-      "date": "2026-07-07",
-      "title": "FJX Tech Hub Málaga opening",
-      "organiser": "FJX Tech",
-      "venue": "FJX Tech Hub",
-      "city": "Málaga",
-      "category": "Community",
-      "link": "https://luma.com/user/costadeltech"
-    },
-    {
-      "date": "2026-08-12",
-      "title": "Solar Eclipse",
-      "organiser": "Costa del Tech",
-      "venue": "",
-      "city": "",
-      "category": "Community",
-      "link": "https://luma.com/user/costadeltech"
-    },
-    {
-      "date": "2026-09-02",
+      "dates": [
+        "2026-12-16"
+      ],
       "time": "18:30",
-      "title": "Into a New World at the Push of a Button: How AI is Accelerating SAP Transformations",
+      "title": "Community Networking Evening",
       "organiser": "Costa del Tech by FJX",
-      "venue": "FJX Tech",
-      "city": "",
-      "category": "AI",
-      "link": "https://luma.com/d6vs6fsd"
-    },
-    {
-      "date": "2026-10-23",
-      "time": "17:30",
-      "title": "Founder Deep Dive: Behind the Build",
-      "organiser": "Costa del Tech by FJX",
-      "venue": "FJX Tech",
-      "city": "",
-      "category": "Startups",
-      "link": "https://luma.com/cdt-mlg-2"
-    },
-    {
-      "date": "2026-12-16",
-      "title": "Community networking with GDG Málaga",
-      "organiser": "Costa del Tech · GDG Málaga",
       "venue": "FJX Tech Hub",
+      "address": "Avenida de Andalucía, 30",
       "city": "Málaga",
-      "category": "Community",
-      "link": "https://luma.com/cdt-mlg-3",
-      "time": "18:30"
+      "type": "networking",
+      "desc": "Bringing Málaga’s tech and AI community builders together.",
+      "link": "https://luma.com/cdt-mlg-3"
+    }
+  ],
+  "digest": [
+    {
+      "dates": [
+        "2026-12-01"
+      ],
+      "time": "18:00",
+      "title": "Build Your Own AI Social Media Automation in One Workshop",
+      "type": "workshop",
+      "desc": "A hands-on workshop hosted by Malaga AI Creators on building custom social media automation using AI tools.",
+      "venue": "Innovation Campus",
+      "address": "Calle Puerto, 14, Planta 5, Oficina 5",
+      "link": "https://www.meetup.com/es-es/malaga-ai-creators/events/317544573/"
     },
     {
-      "date": "2027-01-20",
+      "dates": [
+        "2026-12-01"
+      ],
+      "time": "19:00",
+      "title": "Hands-on AI Workshop for Designers in Málaga",
+      "type": "workshop",
+      "desc": "A practical AI workshop for UX, UI and product designers, organised by the Ladies That UX Málaga community.",
+      "venue": "Innovation Campus",
+      "address": "Calle Puerto, 14, Planta 5, Oficina 5",
+      "link": "https://innovationcampus.biz/en/events/volver-a-hablar-taller-ia-diseno-dec-1-2026/"
+    },
+    {
+      "dates": [
+        "2026-12-01",
+        "2026-12-15"
+      ],
+      "time": "20:00",
+      "title": "FUENGIROLA - Tech and beers v2 - We Don’t Byte!",
+      "type": "networking",
+      "desc": "An informal networking gathering for tech founders, software engineers, and product designers near Málaga.",
+      "venue": "Hulahop Brewing Co.",
+      "address": "C. Lamo de Espinosa, 2, Piso G, Fuengirola",
+      "link": "https://www.meetup.com/startup-oasis/events/317385600/"
+    },
+    {
+      "dates": [
+        "2026-12-03"
+      ],
+      "time": "09:00",
+      "title": "Maratón IA y Emprendimiento",
+      "type": "workshop",
+      "desc": "An artificial intelligence and entrepreneurship marathon guiding attendees from business idea to AI application.",
+      "venue": "LINK by UMA - ATech (Salas 3.01 and 3.02)",
+      "address": "Bulevar Louis Pasteur, 47",
+      "link": "https://www.link.uma.es/event/cw3-013-02-maraton-ia-y-emprendimiento/"
+    },
+    {
+      "dates": [
+        "2026-12-03"
+      ],
       "time": "18:30",
-      "title": "AI Builders Night",
-      "organiser": "Costa del Tech by FJX",
-      "venue": "FJX Tech Hub",
-      "city": "Málaga",
-      "category": "AI",
-      "link": "https://luma.com/user/costadeltech",
-      "placeholder": true
+      "title": "Málaga-AI Networking Night - December 2026",
+      "type": "networking",
+      "desc": "A monthly networking night connecting AI engineers, researchers, and tech entrepreneurs in Málaga.",
+      "venue": "Innovation Campus - Málaga Terrace",
+      "address": "Calle Puerto, 14, Planta 5, Oficina 5",
+      "link": "https://www.eventbrite.com/e/malaga-ai-networking-night-december-2026-tickets-1992937910940"
     },
     {
-      "date": "2027-02-12",
-      "time": "17:30",
-      "title": "Founder Deep Dive: Raising from the Coast",
-      "organiser": "Costa del Tech by FJX",
-      "venue": "FJX Tech Hub",
-      "city": "Málaga",
-      "category": "Startups",
-      "link": "https://luma.com/user/costadeltech",
-      "placeholder": true
+      "dates": [
+        "2026-12-03"
+      ],
+      "time": "18:30",
+      "title": "Marea 002",
+      "type": "networking",
+      "desc": "A networking event bringing together tech founders, engineers, AI researchers, and builders. Featuring short talks, technical insights, project sharing, and plenty of time to connect over drinks.",
+      "venue": "The address is available by invitation",
+      "address": "",
+      "link": "https://luma.com/dox9nwj4"
+    },
+    {
+      "dates": [
+        "2026-12-04",
+        "2026-12-18"
+      ],
+      "time": "10:00",
+      "title": "[Startup Oasis] Innovation Café - Málaga!",
+      "type": "meetup",
+      "desc": "This is a bi-weekly morning coffee event that is uniting the like-minded entrepreneur minds of Málaga.",
+      "venue": "Museo Carmen Thyssen",
+      "address": "Plaza Carmen Thyssen, Calle Compañía, 10",
+      "link": "https://www.meetup.com/es-es/startup-oasis/events/rhdzbvyjcqbgb/"
+    },
+    {
+      "dates": [
+        "2026-12-05",
+        "2026-12-12",
+        "2026-12-19",
+        "2026-12-26"
+      ],
+      "time": "10:00",
+      "title": "Founders Running Club",
+      "type": "networking",
+      "desc": "A weekly easy-pace run for founders, investors and tech people, followed by coffee and networking.",
+      "venue": "La Galga Specialty Coffee & Bistro",
+      "address": "C. Pintor Casilari Roldán 12",
+      "link": "https://www.eventbrite.com/e/founders-running-club-malaga-tickets-1839708440469"
+    },
+    {
+      "dates": [
+        "2026-12-08"
+      ],
+      "time": "19:00",
+      "title": "MALAGA - Tech and beers v2 - We Don’t Byte!",
+      "type": "networking",
+      "desc": "An informal developer networking meetup over craft beer for developers, techies, and startup founders.",
+      "venue": "El Rincon del Cervecero",
+      "address": "Calle Casas de Campos, 5",
+      "link": "https://www.meetup.com/startup-oasis/events/317369573/"
+    },
+    {
+      "dates": [
+        "2026-12-10"
+      ],
+      "time": "08:45",
+      "title": "Winter Invest 2026",
+      "type": "conference",
+      "desc": "An annual deeptech startup forum connecting AI, robotics, and Web3 startups with investors and business angels.",
+      "venue": "IAT Metaverso Polo Nacional de Contenidos Digitales",
+      "address": "Avda. Sor Teresa Prat, 15, Tabacalera",
+      "link": "https://www.polodigital.eu/eventos/winter-invest/"
+    },
+    {
+      "dates": [
+        "2026-12-10"
+      ],
+      "time": "10:00",
+      "title": "SOUTH INVEST 2026",
+      "type": "conference",
+      "desc": "An investment summit organized by Málaga Tech connecting tech scaleups and startups with over 20 VC funds.",
+      "venue": "Polo Nacional de Contenidos Digitales",
+      "address": "Avda. Sor Teresa Prat, 15, Tabacalera",
+      "link": "https://techmalaga.com/evento/south-invest-2026/"
+    },
+    {
+      "dates": [
+        "2026-12-10"
+      ],
+      "time": "17:00",
+      "title": "Masterclass de Inteligencia Artificial aplicada a Unreal Engine",
+      "type": "workshop",
+      "desc": "A technical session covering AI behavior trees, perception systems, and ML integration in Unreal Engine.",
+      "venue": "Polo Nacional de Contenidos Digitales",
+      "address": "Avda. Sor Teresa Prat, 15, Tabacalera",
+      "link": "https://www.polodigital.eu/eventos/masterclass-de-inteligencia-artificial-aplicada-a-unreal-engine/"
+    },
+    {
+      "dates": [
+        "2026-12-10"
+      ],
+      "time": "18:30",
+      "title": "Outstandings XVI by Málaga Tech",
+      "type": "pitch contest",
+      "desc": "Málaga Tech’s flagship startup pitch contest with an investor jury, an audience vote and networking to close the night.",
+      "venue": "Fábrica de Cervezas Victoria",
+      "address": "Av. Velázquez 215",
+      "link": "https://techmalaga.com/evento/outstandings-xvi/"
+    },
+    {
+      "dates": [
+        "2026-12-10"
+      ],
+      "time": "18:30",
+      "title": "Grok Bot Build Night Málaga",
+      "type": "workshop",
+      "desc": "A hands-on AI event where participants build their own bots using Grok, collaborate, showcase their projects, and compete for prizes. No coding experience required!",
+      "venue": "The address is available after registration",
+      "address": "",
+      "link": "https://luma.com/bot-mlg-2"
+    },
+    {
+      "dates": [
+        "2026-12-10"
+      ],
+      "time": "19:00",
+      "title": "Vulnpocalypse Now: Patching at AI Speed",
+      "type": "meetup",
+      "desc": "Andrew Martin, CEO of ControlPlane and co-author of Hacking Kubernetes, on how AI is changing the way vulnerabilities are found and exploited, and why cyber security now has to move at AI speed too.",
+      "venue": "Niage Garage",
+      "address": "C. Ancha del Carmen, 32",
+      "link": "https://www.meetup.com/malaga-software-development-meetup-group/events/317598887/"
+    },
+    {
+      "dates": [
+        "2026-12-15"
+      ],
+      "time": "19:00",
+      "title": "Build the Harness That Outlives the Agent",
+      "type": "meetup",
+      "desc": "ProductTank Málaga talk by Jorge Alcántara on engineering deterministic AI agent harnesses to scale team output.",
+      "venue": "Niage Garage",
+      "address": "C. Ancha del Carmen, 32",
+      "link": "https://malagastartups.com/event/build-the-harness-that-outlives-the-agent/"
+    },
+    {
+      "dates": [
+        "2026-12-17"
+      ],
+      "time": "08:00",
+      "title": "Exponential Málaga",
+      "type": "conference",
+      "desc": "Industry leaders gather in Málaga to unpack the realities behind AI in finance and business, followed by lunch and networking.",
+      "venue": "SOHRLIN ANDALUCÍA",
+      "address": "C. Almonte, 6, Carretera de Cádiz",
+      "link": "https://www.ravenpack.com/company/events/exponential-malaga-2026"
+    },
+    {
+      "dates": [
+        "2026-12-18"
+      ],
+      "time": "09:00",
+      "title": "Andaluz.IA",
+      "type": "forum",
+      "desc": "Research forum showcasing AI, machine learning and deep learning work by scientists in and from Andalusia.",
+      "venue": "E.T.S. de Ingeniería Informática",
+      "address": "Bulevar Louis Pasteur, 35",
+      "link": "https://sites.google.com/view/andaluzia-2026/"
+    },
+    {
+      "dates": [
+        "2026-12-18"
+      ],
+      "time": "17:00",
+      "title": "Flutter DevParty - Christmas Edition",
+      "type": "meetup",
+      "desc": "An end-of-year community gathering for Flutter developers featuring technical talks and tech networking.",
+      "venue": "The Green Ray",
+      "address": "Bulevar Louis Pasteur, 47",
+      "link": "https://www.meetup.com/flutter-malaga/events/316843064/"
     }
   ]
 }
