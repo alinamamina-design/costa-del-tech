@@ -291,8 +291,8 @@ body.menu-open{overflow:hidden}
 @media (max-width:900px){.jn-leaf{width:120vw;right:-50vw;top:-2vh}}
 @media (prefers-reduced-motion:reduce){.jn-main{animation:none}}
 /* Join is the main action (big white card, magnet button); story + partner are secondary (quiet glass cards, text links) */
-.jn-g{grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto}
-.jn-main{grid-row:span 2;min-height:420px;padding:clamp(32px,3.4vw,52px)!important;justify-content:space-between}
+.jn-g{grid-template-columns:1.25fr 1fr;grid-template-rows:repeat(3,1fr)}
+.jn-main{grid-row:span 3;min-height:420px;padding:clamp(32px,3.4vw,52px)!important;justify-content:space-between}
 .jn-main h3{font-size:clamp(40px,4.4vw,72px)!important;letter-spacing:-.04em!important;line-height:.98!important}
 .jn-main p{font-size:18px!important;max-width:34ch}
 .jn-go{margin-top:auto;align-self:flex-start;font-size:17px;padding:16px 26px}
@@ -301,7 +301,7 @@ body.menu-open{overflow:hidden}
 .jn-sub h3{font-size:clamp(22px,2vw,28px)!important}
 .jn-link{margin-top:auto;align-self:flex-start;font-family:var(--mono);font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#fff;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:4px;transition:border-color .2s}
 .jn-link span{display:inline-block;transition:transform .25s}.jn-link:hover{border-color:#fff}.jn-link:hover span{transform:translateX(4px)}
-@media (max-width:900px){.jn-g{grid-template-columns:1fr}.jn-main{grid-row:auto;min-height:0}}
+@media (max-width:900px){.jn-g{grid-template-columns:1fr;grid-template-rows:none}.jn-main{grid-row:auto;min-height:0}}
 /* sign-up form inside "Become a member" (variant 3 from join-forms.html: underlined fields) */
 .mf{display:flex;flex-direction:column;gap:28px;margin-top:36px}
 .mf .fl{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.08em;color:rgba(11,23,48,.6)}
@@ -410,12 +410,39 @@ html.js .rv.in{opacity:1;transform:none}
 /* phones: flat section backgrounds (no rounded tops, no overlap, no shadow) and even top/bottom spacing in block 2 */
 @media (max-width:760px){
   .grow,.partners,.join{border-radius:0;margin-top:0;box-shadow:none;clip-path:none}
-  .intro{padding-bottom:var(--pad)}   /* same gap under the CTA as at its sides */
+  .intro{padding-bottom:72px}   /* matches the 72px top padding of the next block */
   .events.dk{padding-bottom:clamp(120px,16vh,190px)}
   .team{padding-bottom:clamp(110px,15vh,170px)}
   /* one vertical rhythm on phones: every block has the same space above and below its content */
   .grow,.events,.events.dk,.partners,.past,.nlblk,.team,.join{padding-top:72px;padding-bottom:72px}
   .hubg{padding-top:72px}   /* the hub ends in its full-screen photo, so only the top gets the rhythm */
+}
+
+/* 2026 so far on phones: no photo stack — a list where every event has its own thumbnail (variant B) */
+.deck .th,.deck .cp{display:none}.deck .tx{display:contents}
+@media (max-width:760px){
+  .deck .pile{display:none}
+  .deck-l{gap:0}
+  .deck li a{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;padding:12px 0;opacity:1}
+  .deck li+li a{border-top:1px solid rgba(11,23,48,.1)}   /* lines only between events, none above the first or under the last */
+  .deck .th{display:block;width:104px;height:104px;object-fit:cover;border-radius:14px;background:var(--pale)}
+  .deck .tx{display:block}
+  .deck li a .dt{display:block;min-width:0;color:#5b6478}
+  .deck li a .nm,.deck li.on a .nm{display:block;font-size:18px;line-height:1.1;margin-top:4px;color:var(--ink)}
+  .deck .cp{display:block;font-size:13px;color:#5b6478;margin-top:4px}
+}
+
+/* The Hub on phones: no pinned zoom — a calm mosaic (variant B): wide lounge, tall entrance with a pair, wide talk, a pair */
+@media (max-width:760px){
+  .hubg .ev-head{margin-bottom:28px}
+  .bento-pin{height:auto;display:block;overflow:visible;padding:0 var(--pad) 72px}
+  .bento{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:none;gap:8px}
+  .bento figure{border-radius:16px;aspect-ratio:1}
+  .bento .b4{grid-column:1/-1;grid-row:1;aspect-ratio:4/3}
+  .bento .b3{grid-column:1;grid-row:2/4;aspect-ratio:auto}
+  .bento .b1{grid-column:2;grid-row:2}.bento .b2{grid-column:2;grid-row:3}
+  .bento .b5{grid-column:1/-1;grid-row:4;aspect-ratio:4/3}
+  .bento .b6{grid-column:1;grid-row:5}.bento .b7{grid-column:2;grid-row:5}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -485,7 +512,7 @@ html.js .rv.in{opacity:1;transform:none}
     <section class="events dk" id="events">
     <div class="ev-head">
       <h2 class="ev-t" data-es="Eventos">Hub <span data-es="del Hub">Events</span></h2>
-      <span class="ev-links"><a class="ev-all" href="digest.html">Upcoming Events →</a><a class="ev-all" href="https://luma.com/user/costadeltech" target="_blank" rel="noopener">All events on Luma ↗</a></span>
+      <span class="ev-links"><a class="ev-all" href="digest.html">Upcoming Events →</a></span>
     </div>
     <!-- next event: a boxed grid — every fact in its own cell, the button is a cobalt cell -->
     <div class="nx">
@@ -509,7 +536,7 @@ html.js .rv.in{opacity:1;transform:none}
   <section class="past" id="past">
     <div class="ev-head"><h2 class="ev-t">2026 <span>so far</span></h2></div>
     <div class="deck" id="deck">
-      <div class="deck-l"><ul><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span class="dt">3 Mar</span><span class="nm">World premiere: Costa del Tech</span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span class="dt">Mar</span><span class="nm">Women Techmakers × FJX</span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span class="dt">7 Jul</span><span class="nm">FJX Tech Hub Málaga opening</span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span class="dt">12 Aug</span><span class="nm">Solar Eclipse</span></a></li><li><a href="https://luma.com/d6vs6fsd" target="_blank" rel="noopener"><span class="dt">2 Sep</span><span class="nm">Into a New World at the Push of a Button: How AI is Accelerating SAP Transformations</span></a></li><li><a href="https://luma.com/cdt-mlg-2" target="_blank" rel="noopener"><span class="dt">23 Oct</span><span class="nm">Founder Deep Dive: Behind the Build</span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><span class="dt">2026</span><span class="nm">Hiking</span></a></li></ul>
+      <div class="deck-l"><ul><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><img class="th" src="assets/gallery-premiere.webp?v=4" alt="" loading="lazy"><span class="tx"><span class="dt">3 Mar</span><span class="nm">World premiere: Costa del Tech</span><span class="cp">The Pool, Marbella · 200+ guests</span></span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><img class="th" src="assets/gallery-women-techmakers.webp?v=4" alt="" loading="lazy"><span class="tx"><span class="dt">Mar</span><span class="nm">Women Techmakers × FJX</span><span class="cp">IWD 2026 · 70+ attendees, 20+ publications</span></span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><img class="th" src="assets/gallery-hub-opening.webp?v=4" alt="" loading="lazy"><span class="tx"><span class="dt">7 Jul</span><span class="nm">FJX Tech Hub Málaga opening</span><span class="cp">80+ registrations for 40 seats</span></span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><img class="th" src="assets/gallery-eclipse.webp?v=4" alt="" loading="lazy"><span class="tx"><span class="dt">12 Aug</span><span class="nm">Solar Eclipse</span></span></a></li><li><a href="https://luma.com/d6vs6fsd" target="_blank" rel="noopener"><img class="th" src="assets/gallery-sap-ai.webp?v=1" alt="" loading="lazy"><span class="tx"><span class="dt">2 Sep</span><span class="nm">Into a New World at the Push of a Button: How AI is Accelerating SAP Transformations</span></span></a></li><li><a href="https://luma.com/cdt-mlg-2" target="_blank" rel="noopener"><img class="th" src="assets/gallery-founder-deep-dive.webp?v=1" alt="" loading="lazy"><span class="tx"><span class="dt">23 Oct</span><span class="nm">Founder Deep Dive: Behind the Build</span></span></a></li><li><a href="https://luma.com/user/costadeltech" target="_blank" rel="noopener"><img class="th" src="assets/gallery-hiking.webp?v=4" alt="" loading="lazy"><span class="tx"><span class="dt">2026</span><span class="nm">Hiking</span></span></a></li></ul>
       </div>
       <div class="pile"><figure><img src="assets/gallery-premiere.webp?v=4" alt="World premiere: Costa del Tech" loading="lazy"><figcaption>The Pool, Marbella · 200+ guests</figcaption></figure><figure><img src="assets/gallery-women-techmakers.webp?v=4" alt="Women Techmakers × FJX" loading="lazy"><figcaption>IWD 2026 · 70+ attendees, 20+ publications</figcaption></figure><figure><img src="assets/gallery-hub-opening.webp?v=4" alt="FJX Tech Hub Málaga opening" loading="lazy"><figcaption>80+ registrations for 40 seats</figcaption></figure><figure><img src="assets/gallery-eclipse.webp?v=4" alt="Solar Eclipse" loading="lazy"></figure><figure><img src="assets/gallery-sap-ai.webp?v=1" alt="Into a New World at the Push of a Button: How AI is Accelerating SAP Transformations" loading="lazy"></figure><figure><img src="assets/gallery-founder-deep-dive.webp?v=1" alt="Founder Deep Dive: Behind the Build" loading="lazy"></figure><figure><img src="assets/gallery-hiking.webp?v=4" alt="Hiking" loading="lazy"></figure></div>
     </div>
@@ -528,17 +555,6 @@ html.js .rv.in{opacity:1;transform:none}
     </div>
   </section>
   <!-- ═══ NEWSLETTER · back on the home page (Natalia, Dec 2026); subscription happens on LinkedIn ═══ -->
-  <section class="nlblk" id="newsletter">
-    <!-- same boxed grid as the next event, in the light theme: facts in cells, a sunset CTA cell, glue dots underneath (MVP copy) -->
-    <div class="nlx">
-      <div class="nlx-main"><h3 class="nlx-t">The monthly<br><span>newsletter</span></h3></div>
-      <div class="nlx-cell"><span class="nlx-lab">How often</span><span class="nlx-val">Once <br>a month</span></div>
-      <div class="nlx-cell"><span class="nlx-lab">Readers</span><span class="nlx-val">800+ founders, engineers <br>and tech leaders</span></div>
-      <a class="nlx-cta" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7470495908846104576" target="_blank" rel="noopener"><span><span class="nlx-lab">On LinkedIn</span><b>Subscribe <i class="nlx-arr" aria-hidden="true">↗</i></b></span></a>
-      <div class="nlx-dots" data-glue="invert" aria-hidden="true"><canvas></canvas></div>
-    </div>
-  </section>
-
   <!-- ═══ THE HUB · scrubbed bento: scroll and the centre photo grows to fill the screen ═══ -->
   <section class="hubg" id="hub">
     <div class="ev-head"><h2 class="ev-t">FJX Tech <span>Hub</span></h2><a class="ev-all" href="https://www.google.com/maps/search/?api=1&amp;query=FJX+Tech+Hub+Avenida+de+Andaluc%C3%ADa+30+M%C3%A1laga" target="_blank" rel="noopener">Avenida de Andalucía, 30, Málaga ↗</a></div>
@@ -568,6 +584,7 @@ html.js .rv.in{opacity:1;transform:none}
       </article>
       <article class="jn-c jn-sub" id="collaborator"><span class="n">Collaborator</span><h3>Share your story</h3><p>Pitch a talk, a Deep Dive or an interview — or add your event to the Digest.</p><a class="jn-link" href="mailto:press@thefjx.com?subject=Speak%20or%20share%20a%20story%20at%20Costa%20del%20Tech">Pitch a story <span aria-hidden="true">→</span></a></article>
       <article class="jn-c jn-sub" id="partner"><span class="n">Partner</span><h3>Partner with us</h3><p>Co-host an event, share tickets or put your company in Episode 2.</p><a class="jn-link" href="mailto:press@thefjx.com?subject=Partner%20with%20Costa%20del%20Tech">Get in touch <span aria-hidden="true">→</span></a></article>
+      <article class="jn-c jn-sub" id="newsletter"><span class="n">Newsletter</span><h3>The monthly newsletter</h3><p>Once a month for 800+ founders, engineers and tech leaders.</p><a class="jn-link" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7470495908846104576" target="_blank" rel="noopener">Subscribe on LinkedIn <span aria-hidden="true">↗</span></a></article>
     </div>
     <footer class="fb">
       <div class="logos"><svg viewBox="0 0 3354 2465" aria-hidden="true"><use href="#cdtLogo"/></svg><img src="assets/fjx-tech-logo-white.png" alt="FJX Tech"></div>
@@ -761,8 +778,10 @@ document.querySelectorAll('[data-glue]').forEach(function(box){
   ScrollTrigger.config({ignoreMobileResize:true});
   const pin=grid.parentElement;
   let st;
+  const phone=matchMedia('(max-width:760px)');   // phones get the static mosaic from the CSS
   function build(){
-    st&&st.kill(true); grid.removeAttribute('style');
+    st&&st.kill(true); st=null; grid.removeAttribute('style');
+    if(phone.matches) return;
     const ps=getComputedStyle(pin), pl=parseFloat(ps.paddingLeft), pt=parseFloat(ps.paddingTop);
     const W=grid.offsetWidth, H=grid.offsetHeight, PW=pin.clientWidth, PH=pin.clientHeight, gap=parseFloat(getComputedStyle(grid).columnGap)||12;
     // grow factor so the centre cell ((size − 2·gap)/3) covers the whole pinned area

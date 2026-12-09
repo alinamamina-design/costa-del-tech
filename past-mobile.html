@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 so far · mobile variants</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Variants of the "2026 so far" block for phones. Each frame is a 390px phone that scrolls on its own.
+   Same events, photos and captions as index.html — nothing new invented. */
+:root{--ink:#0B1730;--cobalt:#1F3FA8;--sky:#5AA9FF;--pale:#EEF5FF;--wall:#F6F5F2;
+  --sans:'Geist',system-ui,sans-serif;--display:'Poppins',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--pad:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:#d9dde6;color:var(--ink);padding:40px 32px 80px}
+.page-h{font-family:var(--display);font-weight:600;font-size:28px;letter-spacing:-.03em;margin-bottom:6px}
+.page-p{color:#4a5570;font-size:15px;margin-bottom:32px;max-width:70ch}
+.row{display:flex;gap:36px;flex-wrap:wrap;align-items:flex-start}
+.v{width:390px}
+.v>h2{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.v>p{font-size:14px;color:#4a5570;margin-bottom:12px;min-height:60px}
+.phone{width:390px;height:780px;overflow-y:auto;overflow-x:hidden;background:var(--wall);border-radius:36px;box-shadow:0 30px 60px rgba(11,23,48,.18);position:relative;scrollbar-width:none}
+.phone::-webkit-scrollbar{display:none}
+.sec{padding:72px var(--pad)}
+.ev-t{font-family:var(--display);font-weight:600;font-size:48px;line-height:.95;letter-spacing:-.045em;margin-bottom:32px}
+.ev-t span{color:var(--cobalt)}
+.dt{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#5b6478}
+.nm{font-family:var(--display);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.cap{font-size:14px;color:#5b6478}
+.spacer{height:300px;display:grid;place-items:center;color:#9aa3b5;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+
+/* A · swipe carousel: one card per event, the next one peeks in from the right */
+.A .track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad));padding:0 var(--pad);scroll-padding:0 var(--pad);scrollbar-width:none}
+.A .track::-webkit-scrollbar{display:none}
+.A .card{flex:0 0 82%;scroll-snap-align:start}
+.A .card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;display:block;background:var(--pale)}
+.A .card .dt{display:block;margin:16px 0 6px}
+.A .card .nm{font-size:22px;display:block}
+.A .card .cap{margin-top:6px}
+.A .bar{height:2px;background:rgba(11,23,48,.12);margin-top:24px;border-radius:2px;overflow:hidden}
+.A .bar i{display:block;height:100%;background:var(--cobalt);width:14%;transition:transform .2s}
+
+/* B · list with thumbnails: every event is a row, photo on the left */
+.B ul{list-style:none}
+.B li a{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;padding:12px 0;border-top:1px solid rgba(11,23,48,.1);color:inherit;text-decoration:none}
+.B li:last-child a{border-bottom:1px solid rgba(11,23,48,.1)}
+.B img{width:104px;height:104px;object-fit:cover;border-radius:14px;display:block;background:var(--pale)}
+.B .nm{font-size:18px;display:block;margin-top:4px}
+.B .cap{font-size:13px;margin-top:4px}
+
+/* C · accordion: names only; the tapped one opens with its photo */
+.C ul{list-style:none}
+.C li{border-top:1px solid rgba(11,23,48,.1)}
+.C li:last-child{border-bottom:1px solid rgba(11,23,48,.1)}
+.C button{all:unset;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;width:100%;padding:18px 0;cursor:pointer}
+.C .nm{font-size:22px;opacity:.3;transition:opacity .3s,color .3s}
+.C li.on .nm{opacity:1;color:var(--cobalt)}
+.C .pl{font-family:var(--mono);font-size:20px;transition:transform .3s}
+.C li.on .pl{transform:rotate(45deg)}
+.C .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.C li.on .body{grid-template-rows:1fr}
+.C .body>div{overflow:hidden}
+.C .body img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block;background:var(--pale)}
+.C .body .meta{display:flex;justify-content:space-between;gap:12px;padding:12px 0 20px}
+
+/* D · sticky photo: the photo stays at the top while the names scroll under it; the line in the middle picks the photo */
+.D .stick{position:sticky;top:0;z-index:2;background:var(--wall);padding:16px 0 12px;margin:0 calc(-1*var(--pad));padding-left:var(--pad);padding-right:var(--pad)}
+.D .frame{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--pale);box-shadow:0 16px 40px rgba(11,23,48,.16)}
+.D .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.D .frame img.on{opacity:1}
+.D .frame figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 16px 12px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(11,23,48,.7));transition:opacity .3s}
+.D ul{list-style:none;padding:8px 0 40vh}
+.D li{padding:14px 0}
+.D li .nm{font-size:24px;display:block;margin-top:4px;opacity:.25;transition:opacity .3s,color .3s}
+.D li.on .nm{opacity:1;color:var(--cobalt)}
+.D li .dt{opacity:.5}.D li.on .dt{opacity:1}
+
+/* opened on a real phone: no fake frames, each variant is just the block at full width, scrolled with the page */
+@media (max-width:520px){
+  body{padding:24px 0 60px}
+  .page-h,.page-p,.v>h2,.v>p{padding:0 var(--pad)}
+  .row{gap:48px}
+  .v,.phone{width:100%}
+  .phone{height:auto;overflow:visible;border-radius:0;box-shadow:none}
+  .v>p{min-height:0}
+  .spacer{height:120px}
+}
+</style>
+</head>
+<body>
+<h1 class="page-h">2026 so far · варианты для телефона</h1>
+<p class="page-p">Каждая рамка — телефон шириной 390px, листается сама по себе. События, фото и подписи те же, что на главной. Ссылки ведут туда же, куда и сейчас.</p>
+
+<div class="row">
+  <div class="v"><h2>A · Карусель</h2><p>Одна карточка на событие, свайп вбок. Справа выглядывает следующая, снизу полоска прогресса.</p>
+    <div class="phone"><section class="sec A"><h2 class="ev-t">2026 <span>so far</span></h2><div class="track" id="aTrack"></div><div class="bar"><i id="aBar"></i></div></section><div class="spacer">следующий блок</div></div></div>
+
+  <div class="v"><h2>B · Список с превью</h2><p>Все события сразу видны, у каждого маленькое фото. Самый короткий и понятный, без жестов.</p>
+    <div class="phone"><section class="sec B"><h2 class="ev-t">2026 <span>so far</span></h2><ul id="bList"></ul></section><div class="spacer">следующий блок</div></div></div>
+
+  <div class="v"><h2>C · Аккордеон</h2><p>Как сейчас на десктопе — названия крупно, но фото открывается прямо под тем, на которое нажали.</p>
+    <div class="phone"><section class="sec C"><h2 class="ev-t">2026 <span>so far</span></h2><ul id="cList"></ul></section><div class="spacer">следующий блок</div></div></div>
+
+  <div class="v"><h2>D · Фото прилипает</h2><p>Ближе всего к десктопной стопке: фото держится сверху, а названия едут под ним. Какое название на середине экрана — то фото и показано.</p>
+    <div class="phone" id="dPhone"><section class="sec D"><h2 class="ev-t">2026 <span>so far</span></h2><div class="stick"><figure class="frame" id="dFrame"><figcaption id="dCap"></figcaption></figure></div><ul id="dList"></ul></section><div class="spacer">следующий блок</div></div></div>
+</div>
+
+<script>
+// Same data as the "2026 so far" deck in index.html
+const EV=[
+ {dt:'3 Mar',nm:'World premiere: Costa del Tech',img:'assets/gallery-premiere.webp?v=4',cap:'The Pool, Marbella · 200+ guests',href:'https://luma.com/user/costadeltech'},
+ {dt:'Mar',nm:'Women Techmakers × FJX',img:'assets/gallery-women-techmakers.webp?v=4',cap:'IWD 2026 · 70+ attendees, 20+ publications',href:'https://luma.com/user/costadeltech'},
+ {dt:'7 Jul',nm:'FJX Tech Hub Málaga opening',img:'assets/gallery-hub-opening.webp?v=4',cap:'80+ registrations for 40 seats',href:'https://luma.com/user/costadeltech'},
+ {dt:'12 Aug',nm:'Solar Eclipse',img:'assets/gallery-eclipse.webp?v=4',cap:'',href:'https://luma.com/user/costadeltech'},
+ {dt:'2 Sep',nm:'Into a New World at the Push of a Button: How AI is Accelerating SAP Transformations',img:'assets/gallery-sap-ai.webp?v=1',cap:'',href:'https://luma.com/d6vs6fsd'},
+ {dt:'23 Oct',nm:'Founder Deep Dive: Behind the Build',img:'assets/gallery-founder-deep-dive.webp?v=1',cap:'',href:'https://luma.com/cdt-mlg-2'},
+ {dt:'2026',nm:'Hiking',img:'assets/gallery-hiking.webp?v=4',cap:'',href:'https://luma.com/user/costadeltech'}
+];
+const ext='target="_blank" rel="noopener"';
+
+// A
+const tr=document.getElementById('aTrack');
+tr.innerHTML=EV.map(e=>`<a class="card" href="${e.href}" ${ext} style="color:inherit;text-decoration:none"><img src="${e.img}" alt="${e.nm}" loading="lazy"><span class="dt">${e.dt}</span><span class="nm">${e.nm}</span>${e.cap?`<p class="cap">${e.cap}</p>`:''}</a>`).join('');
+const bar=document.getElementById('aBar');bar.style.width=(100/EV.length)+'%';
+tr.addEventListener('scroll',()=>{const max=tr.scrollWidth-tr.clientWidth;const t=max?tr.scrollLeft/max:0;bar.style.transform=`translateX(${t*(EV.length-1)*100}%)`},{passive:true});
+
+// B
+document.getElementById('bList').innerHTML=EV.map(e=>`<li><a href="${e.href}" ${ext}><img src="${e.img}" alt="" loading="lazy"><span><span class="dt">${e.dt}</span><span class="nm">${e.nm}</span>${e.cap?`<p class="cap">${e.cap}</p>`:''}</span></a></li>`).join('');
+
+// C
+const cl=document.getElementById('cList');
+cl.innerHTML=EV.map((e,i)=>`<li${i?'':' class="on"'}><button aria-expanded="${!i}"><span><span class="dt">${e.dt}</span><br><span class="nm">${e.nm}</span></span><span class="pl" aria-hidden="true">+</span></button><div class="body"><div><img src="${e.img}" alt="${e.nm}" loading="lazy"><div class="meta"><span class="cap">${e.cap}</span><a class="dt" href="${e.href}" ${ext} style="color:var(--cobalt)">Luma ↗</a></div></div></div></li>`).join('');
+cl.querySelectorAll('li').forEach(li=>li.querySelector('button').addEventListener('click',()=>{const was=li.classList.contains('on');cl.querySelectorAll('li').forEach(x=>{x.classList.remove('on');x.querySelector('button').setAttribute('aria-expanded','false')});if(!was){li.classList.add('on');li.querySelector('button').setAttribute('aria-expanded','true')}}));
+
+// D
+const fr=document.getElementById('dFrame'),cap=document.getElementById('dCap'),dl=document.getElementById('dList'),dp=document.getElementById('dPhone');
+fr.insertAdjacentHTML('afterbegin',EV.map((e,i)=>`<img src="${e.img}" alt="${e.nm}"${i?'':' class="on"'}>`).join(''));
+dl.innerHTML=EV.map((e,i)=>`<li${i?'':' class="on"'}><a href="${e.href}" ${ext} style="color:inherit;text-decoration:none"><span class="dt">${e.dt}</span><span class="nm">${e.nm}</span></a></li>`).join('');
+const imgs=[...fr.querySelectorAll('img')],lis=[...dl.querySelectorAll('li')];
+function pick(i){imgs.forEach((m,k)=>m.classList.toggle('on',k===i));lis.forEach((l,k)=>l.classList.toggle('on',k===i));cap.textContent=EV[i].cap;cap.style.opacity=EV[i].cap?1:0}
+pick(0);
+const onD=()=>{const st=fr.getBoundingClientRect().bottom,mid=st+70;let best=0,bd=1e9;lis.forEach((l,k)=>{const r=l.getBoundingClientRect(),c=(r.top+r.bottom)/2,d=Math.abs(c-mid);if(d<bd){bd=d;best=k}});pick(best)};dp.addEventListener('scroll',onD,{passive:true});addEventListener('scroll',onD,{passive:true});
+</script>
+</body>
+</html>
