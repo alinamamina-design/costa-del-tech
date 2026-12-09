@@ -227,9 +227,9 @@ body{background:var(--ink)}
 (function(){
   const D=Digest, $=id=>document.getElementById(id);
   let data=null;
-  const L={en:{hub:'Hub Events',hubSub:'Our own events and events at the FJX Tech Hub.',digest:m=>m+' Events Digest',
+  const L={en:{hub:'Hub Events',hubSub:'Our own events and events at the FJX Tech Hub.',digest:m=>'Upcoming Events',
                past:'Past Hub Events',pastSub:'Explore our previous events on Luma.',luma:'Open Luma',regLuma:'Register on Luma',more:n=>'+ '+n+(n===1?' more date':' more dates'),none:'No upcoming events right now.'},
-           es:{hub:'Eventos del Hub',hubSub:'Nuestros eventos y los eventos en el FJX Tech Hub.',digest:m=>'Agenda de eventos de '+m.toLowerCase(),
+           es:{hub:'Eventos del Hub',hubSub:'Nuestros eventos y los eventos en el FJX Tech Hub.',digest:m=>'Próximos eventos',
                past:'Eventos pasados del Hub',pastSub:'Descubre nuestros eventos anteriores en Luma.',luma:'Abrir Luma',regLuma:'Inscríbete en Luma',more:n=>'+ '+n+(n===1?' fecha más':' fechas más'),none:'No hay próximos eventos ahora mismo.'}};
   const l=()=>L[D.lang()];
   const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(_){return ''}};
