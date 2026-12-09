@@ -445,8 +445,39 @@ html.js .rv.in{opacity:1;transform:none}
   .bento .b5{grid-column:1/-1;grid-row:4;aspect-ratio:4/3}
   .bento .b6{grid-column:1;grid-row:5}.bento .b7{grid-column:2;grid-row:5}
 }
+
+/* Phones: smooth scrolling. The always-on-screen glass header (live blur) and the endlessly shifting gradients
+   (player sleeve, Talent CTA and dots, Join card) were redrawn on every scroll frame and made scrolling stutter on iPhone.
+   Same colours, just solid and still. */
+@media (max-width:760px){
+  .top{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .top.dark{background:rgba(238,245,255,.96)}
+  .top.dark.ondark{background:rgba(11,23,48,.95)}
+  .cdt-sleeve,.nlx-cta,.nlx-dots::after,.jn-main{animation:none!important}
+}
+
+/* Phones: in-app browsers (Telegram, Instagram…) and Safari change the viewport height when their toolbars hide on the
+   first scroll — Telegram even resizes the whole web view. Anything sized in vh followed and the hero jumped.
+   --vh0 is 1% of the height measured once at load (updated only when the width changes, e.g. rotation); svh is the fallback. */
+@media (max-width:760px){
+  .intro{min-height:max(calc(100 * var(--vh0,1svh)),660px);gap:calc(5 * var(--vh0,1svh))}
+  .leafbox{top:calc(8 * var(--vh0,1svh))}
+  .cohost{margin-top:clamp(90px,calc(12 * var(--vh0,1svh)),130px)}
+  .jn-g{margin-top:clamp(48px,calc(7 * var(--vh0,1svh)),72px)}
+  .jn-leaf{top:calc(-2 * var(--vh0,1svh))}
+  .fb{margin-top:clamp(70px,calc(10 * var(--vh0,1svh)),110px)}
+  .win,.over{margin-top:clamp(40px,calc(6 * var(--vh0,1svh)),64px)}
+}
+/* Phones: Talent sunset dots drawn in colour by the script — no blur/contrast filter, no blend modes */
+@media (max-width:760px){
+  .nlx-dots{mix-blend-mode:normal;isolation:auto}
+  .nlx-dots canvas{filter:none;background:transparent}
+  .nlx-dots::after{display:none}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<script>/* frozen viewport height for phones (see the --vh0 CSS note) */
+(function(){var r=document.documentElement,w=0;function set(){if(innerWidth===w)return;w=innerWidth;r.style.setProperty('--vh0',innerHeight/100+'px')}set();addEventListener('resize',set)})();</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -723,10 +754,19 @@ document.querySelectorAll('[data-glue]').forEach(function(box){
     for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){const x=P.pad+i*gx,y=P.pad+j*gy;dots.push({rx:x,ry:y,x,y,vx:0,vy:0,s:1,ph:Math.random()*6.3})}
     P.cell=(gx+gy)/2; P.rr=W<600?9:P.r; draw();
   }
+  // phones: the sunset dots are painted in colour straight onto the canvas — iPhone Safari rendered the
+  // blur + contrast + blend-mode recipe with dark, oversaturated colours (see the .nlx-dots phone CSS)
+  const plainQ=matchMedia('(max-width:760px)');
   function draw(){
-    const inv=box.dataset.glue==='invert'; ctx.fillStyle=inv?'#fff':'#000'; ctx.fillRect(0,0,W,H); ctx.fillStyle=inv?'#000':'#fff';   // invert: dark dots on white
+    const inv=box.dataset.glue==='invert';
+    if(inv&&plainQ.matches){
+      ctx.clearRect(0,0,W,H);
+      const g=ctx.createLinearGradient(0,0,W,0);g.addColorStop(0,'#FF8A5B');g.addColorStop(.3,'#FF5E94');g.addColorStop(.62,'#A66BFF');g.addColorStop(1,'#4F8DFF');
+      ctx.fillStyle=g;
+    }else{ctx.fillStyle=inv?'#fff':'#000'; ctx.fillRect(0,0,W,H); ctx.fillStyle=inv?'#000':'#fff'}   // invert: dark dots on white
     for(const d of dots){ctx.beginPath();ctx.arc(d.x,d.y,P.rr*d.s,0,Math.PI*2);ctx.fill()}
   }
+  plainQ.addEventListener('change',draw);
   function step(now){
     raf=0; const t=now/1000;
     const spec=window.cdtSpectrum&&window.cdtSpectrum();
