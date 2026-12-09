@@ -1,36 +1,60 @@
 # Costa del Tech — site redesign
 
-Static HTML/CSS/JS, no build step.
+Live: https://alinamamina-design.github.io/costa-del-tech/
+Static HTML/CSS/JS. No build step and no dependencies to install.
+
+To run it locally, from this folder:
 
     python3 -m http.server 8794      → http://localhost:8794/
 
-## Live files
-- `index.html` — the page (inline CSS + small inline scripts; GSAP from CDN for the magnetic Apply button)
-- `music-player.js` — "Play music" record sleeve (Web Audio track; set `TRACK_URL` for a real mp3)
-- `tech-text.js` — hero wordmark effect (vanilla port of React Bits TechText)
-- `assets/` — only files the page uses; photos are `.webp` (team 320px, event + hub photos up to 2000px)
-- `video/trailer-web.mp4` (+ `trailer-poster.webp`; `.jpg` kept for og:image)
+## Files
 
-## Page blocks
-Hero · Video · Our events (next event + glue dots) · Communities we build with (logos) · 2026 so far (event list + photo pile) · Monthly newsletter · FJX Tech Hub (scrubbed bento) · Our team · Join + footer
+| File | What it is |
+|---|---|
+| `index.html` | Home page. CSS and small scripts are inline. |
+| `digest.html` | "Upcoming Events" page: Hub Events · Upcoming Events · Past Hub Events → Luma |
+| `digest-events.json` | Events data for `digest.html` (`hub` and `digest` lists). Events disappear on their own once their last date has passed. |
+| `digest-data.js` | Loads the events. To edit them in a Google Sheet instead of the JSON, set `SHEET_CSV_URL` at the top (instructions are in the file). |
+| `tech-text.js` | Hero wordmark "Costa del Tech" (typing intro, outline letters, hover effect) |
+| `music-player.js` | "Play music" record sleeve. To play a real mp3, set `TRACK_URL`. |
+| `assets/lang.js`, `assets/lang-es.js` | EN/ES switch and the Spanish dictionary |
+| `assets/sub.css` | Shared styles for `digest.html` |
+| `assets/` | Photos (`.webp`), partner logos, team photos, favicon |
+| `video/trailer-web.mp4` | Documentary teaser, with `trailer-poster.webp`. The `.jpg` is used for link previews (og:image). |
 
-## _archive/
-- `variants/` — all option pages we chose from (may not render fully: paths point to files that moved)
-- `iterations/` — earlier versions and backups of the page
-- `masters/` — full-size originals (photos, unused MVP assets, the 155 MB trailer master, old hero video)
+External: GSAP 3.13 + ScrollTrigger from the jsDelivr CDN, fonts from Google Fonts (Poppins, Geist, Geist Mono).
 
-## To confirm with Natalia
-December meetup date + Luma link · what "Talent" in the menu should open · Solar Eclipse / Hiking dates · dark J On The Beach / official Les Roches logo
+## Home page blocks
 
-## Dec 2026 — Natalia's feedback round
-- Normal scroll everywhere: the hero no longer stays under the next block; the teaser and The Hub are plain blocks (no pin / scrub). GSAP ScrollTrigger + EasePack removed (GSAP core still used by the magnetic button).
-- `digest.html` + `digest.js` — Events Digest page. Data: `digest-events.json`, or a published Google Sheet CSV (set `SHEET_CSV_URL` at the top of `digest.js`; instructions there).
-- `signup-forms.html` — four sign-up form layouts (A grid, B pop-up, C split card, D email first). Demo only, not connected to any service. The site's "Apply to join" buttons are still mailto until a layout and a service are chosen.
-- EN/ES switch: `assets/lang.js` (engine) + `assets/lang-es.js` (dictionary, English → Spanish). Spanish is a DRAFT — needs a native check. Per-element override: `data-es="…"` on an element replaces its own direct text.
-- Shared sub-page styles: `assets/sub.css`.
-- Digest layouts (review): A `digest.html` list · B `digest-calendar.html` · C `digest-cards.html` · D `digest-timeline.html`. All read the same data through `digest-data.js` (Google Sheet link goes there now). The dark "Layout" pill at the bottom is for review only — remove it once a layout is chosen.
+1. Hero
+2. "From sun and tourism to software and AI" + teaser video + numbers
+3. Hub Events (next event, Register on Luma)
+4. Communities we build with
+5. 2026 so far
+6. Tech Talent
+7. FJX Tech Hub (photo grid)
+8. Our team
+9. Join: Become a member form · Share your story · Partner with us · Monthly newsletter
+10. Footer
 
-## Dec 2026 — Natalia's second round
-- Events page = "Upcoming Events": Hub Events (big blocks) · <Month> Events Digest (tiles, from the monthly PDF) · Past Hub Events → Luma. Data: `digest-events.json` with `hub` and `digest` lists; events vanish once their last date has passed.
-- Home: "Hub Events" section (Next Hub Event, Register on Luma), newsletter block back after Talent, Sep/Oct events with photos in 2026 so far (originals in `_archive/masters/photos-originals/`), hub address (Avenida de Andalucía, 30 — from the December digest PDF) in Hub title, event block and footer.
-- Form: newsletter checkbox removed (LinkedIn newsletter can only be joined on LinkedIn).
+Phones (≤760px) use their own layouts for several blocks:
+
+- two-line wordmark in the hero;
+- "2026 so far" as a list with thumbnails;
+- Hub photos as a static mosaic;
+- burger menu.
+
+## Before launch: still to do
+
+- **Apply form is not connected to anything yet.** Until `FORM_ENDPOINT` is set in `index.html` and `digest.html`, submitting the form opens an email to press@thefjx.com with the answers filled in. Set it to a Formspree / Brevo / Google Apps Script URL.
+- **Spanish (ES) is a draft.** It needs a check by a native speaker (`assets/lang-es.js`).
+- **Next Hub Event:** update the date and the Luma link in `index.html` and `digest-events.json` for every new event.
+- **Music:** `TRACK_URL` is empty. The player plays a melody generated in the browser instead of a track.
+
+## Not part of the site
+
+`_archive/` holds files that are not part of the site. Git ignores it and it is not published.
+
+- `variants/` — option pages we chose from (forms, event pages, mobile blocks…)
+- `iterations/` — backups of earlier versions
+- `masters/` — full-size originals (photos, trailer master)
